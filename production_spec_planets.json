@@ -1,0 +1,2268 @@
+{
+  "metadata": {
+    "title": "The Shocking Idea: Other Planets in Our System Were Once Earths",
+    "script_source": "The_Shocking_Idea_Other_Planets_in_Our_System_Were_Once_Earths.txt",
+    "duration_estimate": 546,
+    "duration_timecode": "00:09:06:08",
+    "aspect_ratio": "16:9",
+    "fps": 24,
+    "total_frames": 13112,
+    "target_platform": ["youtube"],
+    "tags": ["space", "science", "planets", "astronomy", "solar system", "Mars", "Venus", "Uranus", "Earth", "documentary"]
+  },
+  "analysis": {
+    "difficulty_score": 6,
+    "engagement_score": 9,
+    "production_speed": "medium",
+    "gold_mine_rating": "silver",
+    "complexity_factors": [
+      "Long duration (9+ minutes)",
+      "Multiple planetary subjects requiring diverse visuals",
+      "Scientific accuracy required for space visuals",
+      "Complex 3D planet renders and animations needed",
+      "Valles Marineris canyon visualization",
+      "Corona formations on Venus",
+      "Magnetic field visualizations for Uranus",
+      "Historical data visualization (Voyager 2, Magellan)"
+    ],
+    "engagement_factors": [
+      "Highly surprising/counterintuitive central thesis",
+      "Strong emotional hook (Earth isn't special)",
+      "Trending topic (space/astrobiology)",
+      "Clear narrative arc (tour through solar system)",
+      "Recent scientific discoveries",
+      "Existential undertones (Earth's future)",
+      "Educational value with practical understanding",
+      "Multiple 'wow factor' revelations"
+    ],
+    "toolkit_requirements": [
+      "remotion",
+      "after_effects",
+      "midjourney",
+      "google_veo",
+      "runway",
+      "storyblocks",
+      "3d_software",
+      "motion_designer"
+    ],
+    "estimated_hours": 40
+  },
+  "scenes": [
+    {
+      "scene_id": "scene_1",
+      "title": "Hook - Earth Isn't Special",
+      "narrative": "Opening hook that challenges the viewer's assumption about Earth being unique. Sets up the provocative thesis that planets pass through an Earth-like phase.",
+      "duration": 28,
+      "timing": {
+        "start": 0,
+        "end": 28
+      },
+      "mood": "Mysterious, provocative",
+      "pacing": "medium",
+      "transition": {
+        "type": "fade",
+        "duration": 1
+      },
+      "voiceover_text": "I hate to break it to you, but I'm told that our Earth might not be so special after all. Scientists say it could just be the last planet in our Solar System that hasn't moved on yet. Yep, the worrying part is that it looks like planets don't stay Earth-like forever. They pass through it. Atmosphere, liquid water, internal heat, magnetic shields - all of that lines up for a while, and then, slowly, it unravels.",
+      "shots": [
+        {
+          "shot_id": "shot_1",
+          "duration": 8,
+          "visual_description": "Iconic view of Earth from space, slowly rotating. Blue marble against black void. Gradual zoom out.",
+          "shot_type": "wide",
+          "camera_movement": "zoom",
+          "composition": "Earth centered, sun illuminating from side",
+          "text_overlay": null,
+          "animation_notes": "Slow, majestic rotation. Clouds visible.",
+          "remotion_component": "PlanetHero",
+          "asset_references": ["footage_1", "image_1"]
+        },
+        {
+          "shot_id": "shot_2",
+          "duration": 10,
+          "visual_description": "Solar system overview showing all planets lined up, then Earth highlighted with a subtle glow that fades",
+          "shot_type": "extreme_wide",
+          "camera_movement": "tracking",
+          "composition": "Planets in order from sun, Earth emphasized",
+          "text_overlay": {
+            "content": "The Last One Standing?",
+            "style": "Bold, cinematic",
+            "animation": "Fade in with subtle glow",
+            "position": "center"
+          },
+          "animation_notes": "Camera tracks along planet line, pause on Earth",
+          "remotion_component": "SolarSystemOverview",
+          "asset_references": ["3d_1", "motion_1"]
+        },
+        {
+          "shot_id": "shot_3",
+          "duration": 10,
+          "visual_description": "Time-lapse style morphing showing a generic planet transitioning through phases: barren → ocean world → Earth-like → dying → barren again",
+          "shot_type": "medium",
+          "camera_movement": "static",
+          "composition": "Planet centered, dramatic lighting",
+          "text_overlay": null,
+          "animation_notes": "Smooth morphing transition showing planetary lifecycle",
+          "remotion_component": "PlanetLifecycle",
+          "asset_references": ["3d_2", "motion_2"]
+        }
+      ]
+    },
+    {
+      "scene_id": "scene_2",
+      "title": "Earth-Like Planets Are Common",
+      "narrative": "Reveals updated scientific models showing Earth-like planets could exist around almost every star - 100x more common than previously thought. Introduces hidden oceans concept.",
+      "duration": 55,
+      "timing": {
+        "start": 28,
+        "end": 83
+      },
+      "mood": "Wonder, revelation",
+      "pacing": "medium",
+      "transition": {
+        "type": "dissolve",
+        "duration": 1.5
+      },
+      "voiceover_text": "For a long time, scientists treated Earth-like planets as cosmic unicorns - one-in-a-hundred-star kind of rare. But when they ran updated models with better physics and geology, researchers realized that if the conditions line up, Earth-like planets with liquid water could exist around almost every star. Not one in a hundred - potentially one per star. That's a hundred times more common than they thought. Our Milky Way alone has at least 100 billion stars. Suddenly, the universe doesn't feel empty at all. And planets don't even need oceans splashing on the surface to count. Many worlds that look frozen on the outside could be hiding liquid water deep below their crusts, quietly warm and stable. It's already happening in our own backyard. Moons like Europa and Ganymede around Jupiter, and Enceladus around Saturn, look like icy balls from space. But underneath their cracked shells, there are global saltwater oceans. Even dwarf planets like Pluto and Ceres show signs of buried water. The secret sauce is heat. Radioactive elements inside a planet slowly release energy, like a tiny heater that never shuts off. Plus, gravity from nearby giant planets stretches and squeezes these worlds and creates friction heat.",
+      "shots": [
+        {
+          "shot_id": "shot_4",
+          "duration": 12,
+          "visual_description": "Visualization of stars in the Milky Way with dots appearing near each star representing potential Earth-like planets. Numbers animate: '1 in 100' transforms to '1 per star'",
+          "shot_type": "extreme_wide",
+          "camera_movement": "dolly",
+          "composition": "Galaxy view with animated overlays",
+          "text_overlay": {
+            "content": "100 Billion Stars = 100 Billion Chances",
+            "style": "Data visualization",
+            "animation": "Counter animation",
+            "position": "lower_third"
+          },
+          "animation_notes": "Particle system for stars, animated counter",
+          "remotion_component": "GalaxyStats",
+          "asset_references": ["footage_2", "motion_3"]
+        },
+        {
+          "shot_id": "shot_5",
+          "duration": 10,
+          "visual_description": "Cross-section of an icy moon (Europa style) showing surface ice and hidden ocean beneath with internal heat source glowing",
+          "shot_type": "medium",
+          "camera_movement": "static",
+          "composition": "Cutaway diagram style",
+          "text_overlay": {
+            "content": "Hidden Oceans",
+            "style": "Scientific label",
+            "animation": "Reveal",
+            "position": "top_right"
+          },
+          "animation_notes": "Animated cutaway revealing layers",
+          "remotion_component": "PlanetCrossSection",
+          "asset_references": ["3d_3", "image_2"]
+        },
+        {
+          "shot_id": "shot_6",
+          "duration": 12,
+          "visual_description": "Europa, Ganymede, Enceladus shown in sequence with ice cracking animations and water geysers",
+          "shot_type": "tracking",
+          "camera_movement": "tracking",
+          "composition": "Side-by-side comparison",
+          "text_overlay": null,
+          "animation_notes": "Smooth transitions between moons",
+          "remotion_component": "MoonGallery",
+          "asset_references": ["footage_3", "footage_4", "footage_5"]
+        },
+        {
+          "shot_id": "shot_7",
+          "duration": 10,
+          "visual_description": "Pluto and Ceres shown with subsurface water indicators, glowing from within",
+          "shot_type": "medium",
+          "camera_movement": "pan",
+          "composition": "Dramatic lighting from below",
+          "text_overlay": null,
+          "animation_notes": "Subtle pulsing glow effect",
+          "remotion_component": "DwarfPlanetReveal",
+          "asset_references": ["footage_6", "3d_4"]
+        },
+        {
+          "shot_id": "shot_8",
+          "duration": 11,
+          "visual_description": "Animated infographic showing radioactive decay heat + tidal forces from gravity creating internal warmth",
+          "shot_type": "medium",
+          "camera_movement": "static",
+          "composition": "Explanatory diagram",
+          "text_overlay": {
+            "content": "The Secret Sauce: Internal Heat",
+            "style": "Infographic header",
+            "animation": "Type on",
+            "position": "top"
+          },
+          "animation_notes": "Animated arrows and energy flows",
+          "remotion_component": "HeatSourceDiagram",
+          "asset_references": ["motion_4", "image_3"]
+        }
+      ]
+    },
+    {
+      "scene_id": "scene_3",
+      "title": "The Solar System's Failed Earths",
+      "narrative": "Explains that Earth-like planets form easily and our solar system likely made multiple attempts. Mercury, Venus, Earth, Mars all came from the same materials.",
+      "duration": 40,
+      "timing": {
+        "start": 83,
+        "end": 123
+      },
+      "mood": "Educational, building curiosity",
+      "pacing": "medium",
+      "transition": {
+        "type": "cut",
+        "duration": 0
+      },
+      "voiceover_text": "So, it seems to be pretty easy for Earth-like planets to form. And if you look at modern planet-formation models, you'll see rocky planets like ours pop up all the time. It's possible that the early Solar System didn't just make one Earth - it made several attempts. Mercury, Venus, Earth, and Mars all formed from the same neighborhood, same materials, same chaos. Exploding stars nearby, called supernovae, sprayed heavy elements like iron and nickel into the cloud that became our planets. That gave them solid cores, internal heat, and the potential for magnetic fields. That's the starter kit for an Earth-like world. So instead of Earth being a miracle, it starts to look like the survivor of a group project where everyone else dropped out.",
+      "shots": [
+        {
+          "shot_id": "shot_9",
+          "duration": 12,
+          "visual_description": "Protoplanetary disk simulation showing rocky planets forming, dust coalescing into planetesimals",
+          "shot_type": "wide",
+          "camera_movement": "dolly",
+          "composition": "Dramatic overhead view of forming solar system",
+          "text_overlay": null,
+          "animation_notes": "Particle simulation of planet formation",
+          "remotion_component": "PlanetFormation",
+          "asset_references": ["footage_7", "3d_5"]
+        },
+        {
+          "shot_id": "shot_10",
+          "duration": 10,
+          "visual_description": "Mercury, Venus, Earth, Mars shown forming simultaneously from the same disk material, connected by visual threads",
+          "shot_type": "medium",
+          "camera_movement": "tracking",
+          "composition": "Four planets in formation",
+          "text_overlay": {
+            "content": "Same Neighborhood. Same Materials.",
+            "style": "Bold statement",
+            "animation": "Fade in",
+            "position": "center"
+          },
+          "animation_notes": "Synchronized formation animation",
+          "remotion_component": "TerrestrialFormation",
+          "asset_references": ["3d_6"]
+        },
+        {
+          "shot_id": "shot_11",
+          "duration": 8,
+          "visual_description": "Supernova explosion spraying heavy elements, zooming to show iron and nickel atoms merging into planetary cores",
+          "shot_type": "extreme_wide",
+          "camera_movement": "zoom",
+          "composition": "Explosion with element labels",
+          "text_overlay": {
+            "content": "Heavy Elements: Fe, Ni",
+            "style": "Scientific notation",
+            "animation": "Flash",
+            "position": "scattered"
+          },
+          "animation_notes": "Dramatic explosion then atomic-level zoom",
+          "remotion_component": "SupernovaElements",
+          "asset_references": ["footage_8", "motion_5"]
+        },
+        {
+          "shot_id": "shot_12",
+          "duration": 10,
+          "visual_description": "Earth standing alone while silhouettes of Mercury, Venus, Mars fade away like team members leaving a project",
+          "shot_type": "medium",
+          "camera_movement": "static",
+          "composition": "Earth centered, others fading",
+          "text_overlay": {
+            "content": "The Survivor",
+            "style": "Dramatic, slightly humorous",
+            "animation": "Typewriter",
+            "position": "bottom"
+          },
+          "animation_notes": "Melancholic but slightly humorous tone",
+          "remotion_component": "SurvivorReveal",
+          "asset_references": ["3d_7", "motion_6"]
+        }
+      ]
+    },
+    {
+      "scene_id": "scene_4",
+      "title": "Mars: The Blue Planet That Was",
+      "narrative": "Deep dive into Mars's wet past. Evidence of river deltas, water minerals, and the discovery of a massive ancient ocean covering the northern hemisphere. Valles Marineris as key evidence.",
+      "duration": 85,
+      "timing": {
+        "start": 123,
+        "end": 208
+      },
+      "mood": "Discovery, awe, subtle melancholy",
+      "pacing": "dynamic",
+      "transition": {
+        "type": "zoom",
+        "duration": 1
+      },
+      "voiceover_text": "Mars is the first planet in this dropout group that has been actively giving away clues that it wasn't always the dry, rusty place we see today. Scientists have spotted river deltas, minerals that only form in water, and landscapes that look carved rather than blasted. All signs point to the same thing: Mars used to be wet. The big question was never if there was water, but what kind of world it created. Was Mars frozen with bursts of melting ice, or was it warm enough to hold long-lasting oceans? New evidence tips the scale toward something huge. Around 3 billion years ago, Mars likely had a massive ocean covering most of its northern hemisphere. It was not a patchwork of lakes, but one connected body of water. That idea comes from studying the biggest canyon system in the Solar System [Valles Marineris]. It stretches about 2,500 miles long and up to 120 miles wide, dwarfing Earth's Grand Canyon by comparison. There is an area inside the canyon where signs point to a deep, ancient lake. Scientists found special layered deposits along the canyon walls that show rivers once flowed into the canyon. Even stranger, all these deposits sit at almost exactly the same height. That tells us the water level stayed stable for a long time, and depths reached nearly 3,300 feet in some places. The canyon floor sits higher than Mars's northern lowlands. If water filled the canyon that deeply, it had to spill outward, flooding the entire northern half of the planet. In other words, Mars wasn't just wet - it was blue. This discovery comes with a warning. Mars shows how precious water really is, and how easily a planet can lose it.",
+      "shots": [
+        {
+          "shot_id": "shot_13",
+          "duration": 10,
+          "visual_description": "Mars approach from space, transitioning from the familiar red to overlaid blue areas showing ancient water locations",
+          "shot_type": "wide",
+          "camera_movement": "dolly",
+          "composition": "Mars filling frame, blue overlay fading in",
+          "text_overlay": {
+            "content": "Mars: The Dropout",
+            "style": "Bold",
+            "animation": "Slide in",
+            "position": "top_left"
+          },
+          "animation_notes": "Dramatic reveal of water locations",
+          "remotion_component": "MarsApproach",
+          "asset_references": ["footage_9", "image_4"]
+        },
+        {
+          "shot_id": "shot_14",
+          "duration": 12,
+          "visual_description": "Orbital footage/renders of Martian river deltas, with water superimposed flowing through them",
+          "shot_type": "tracking",
+          "camera_movement": "tracking",
+          "composition": "Aerial view with water animation",
+          "text_overlay": null,
+          "animation_notes": "Water flowing effect over real Mars terrain",
+          "remotion_component": "MarsRiverDelta",
+          "asset_references": ["footage_10", "motion_7"]
+        },
+        {
+          "shot_id": "shot_15",
+          "duration": 10,
+          "visual_description": "Mineral deposits glowing on Mars surface - hematite, clay minerals highlighted with scientific callouts",
+          "shot_type": "close_up",
+          "camera_movement": "pan",
+          "composition": "Surface detail with labels",
+          "text_overlay": {
+            "content": "Water Minerals: Hematite, Clay",
+            "style": "Scientific labels",
+            "animation": "Highlight pulse",
+            "position": "following"
+          },
+          "animation_notes": "Scan effect revealing minerals",
+          "remotion_component": "MineralScan",
+          "asset_references": ["image_5", "motion_8"]
+        },
+        {
+          "shot_id": "shot_16",
+          "duration": 15,
+          "visual_description": "Dramatic flyover of Valles Marineris, camera diving into the canyon. Text stats appear: 2,500 miles long, 120 miles wide",
+          "shot_type": "tracking",
+          "camera_movement": "drone",
+          "composition": "Canyon filling frame, scale comparison",
+          "text_overlay": {
+            "content": "Valles Marineris: 2,500 mi × 120 mi",
+            "style": "Data overlay",
+            "animation": "Stats pop in",
+            "position": "bottom_third"
+          },
+          "animation_notes": "Dramatic canyon descent",
+          "remotion_component": "VallesFlythrough",
+          "asset_references": ["footage_11", "3d_8"]
+        },
+        {
+          "shot_id": "shot_17",
+          "duration": 12,
+          "visual_description": "Side-by-side: Valles Marineris vs Grand Canyon for scale, then zoom to show layered deposits at consistent height",
+          "shot_type": "medium",
+          "camera_movement": "zoom",
+          "composition": "Split screen then unified",
+          "text_overlay": {
+            "content": "10× Longer Than Grand Canyon",
+            "style": "Comparison stat",
+            "animation": "Scale animation",
+            "position": "center"
+          },
+          "animation_notes": "Size comparison animation",
+          "remotion_component": "CanyonComparison",
+          "asset_references": ["image_6", "image_7", "motion_9"]
+        },
+        {
+          "shot_id": "shot_18",
+          "duration": 12,
+          "visual_description": "Animation showing water filling Valles Marineris, then spilling over to flood northern hemisphere. Mars transitions from red to blue.",
+          "shot_type": "wide",
+          "camera_movement": "static",
+          "composition": "Mars globe with water animation",
+          "text_overlay": {
+            "content": "3,300 ft Deep",
+            "style": "Depth indicator",
+            "animation": "Water level rise",
+            "position": "side"
+          },
+          "animation_notes": "Water fill simulation, dramatic reveal",
+          "remotion_component": "MarsFlood",
+          "asset_references": ["3d_9", "motion_10"]
+        },
+        {
+          "shot_id": "shot_19",
+          "duration": 14,
+          "visual_description": "Beautiful render of Blue Mars - showing the planet 3 billion years ago with northern ocean, clouds, potential coastlines. Then time-lapse to present dry Mars.",
+          "shot_type": "wide",
+          "camera_movement": "dolly",
+          "composition": "Heroic planet shot, nostalgic",
+          "text_overlay": {
+            "content": "Mars Wasn't Just Wet — It Was Blue",
+            "style": "Emotional statement",
+            "animation": "Fade with glow",
+            "position": "center"
+          },
+          "animation_notes": "Stunning blue Mars render, melancholic fade to red",
+          "remotion_component": "BlueMarsReveal",
+          "asset_references": ["3d_10", "image_8"]
+        }
+      ]
+    },
+    {
+      "scene_id": "scene_5",
+      "title": "Why Mars Died",
+      "narrative": "Explains Mars's failure - not due to flaws but size. Smaller planet cooled faster, magnetic field weakened, atmosphere leaked away.",
+      "duration": 35,
+      "timing": {
+        "start": 208,
+        "end": 243
+      },
+      "mood": "Somber, educational",
+      "pacing": "medium",
+      "transition": {
+        "type": "dissolve",
+        "duration": 1
+      },
+      "voiceover_text": "It looks like Mars didn't fail because it was weird or flawed. Studies now show its core stayed hot and solid for a long time, very Earth-like in structure. The difference is in size. Mars is smaller, so it cooled faster. Once the core slowed, the magnetic field weakened. Once the field weakened, the atmosphere started leaking into space. It's like trying to hold water in a bucket full of tiny holes - eventually, gravity loses the fight.",
+      "shots": [
+        {
+          "shot_id": "shot_20",
+          "duration": 10,
+          "visual_description": "Mars and Earth size comparison, Mars shown as 53% of Earth's diameter. Internal core comparison showing similar structure.",
+          "shot_type": "medium",
+          "camera_movement": "static",
+          "composition": "Side-by-side with size indicators",
+          "text_overlay": {
+            "content": "Mars: 53% of Earth's Size",
+            "style": "Comparison data",
+            "animation": "Scale in",
+            "position": "center"
+          },
+          "animation_notes": "Size comparison with core cutaways",
+          "remotion_component": "PlanetSizeCompare",
+          "asset_references": ["3d_11", "motion_11"]
+        },
+        {
+          "shot_id": "shot_21",
+          "duration": 12,
+          "visual_description": "Time-lapse of Mars's core cooling, magnetic field lines weakening and disappearing, shown as a protective bubble deflating",
+          "shot_type": "medium",
+          "camera_movement": "static",
+          "composition": "Mars with visible magnetic field lines",
+          "text_overlay": null,
+          "animation_notes": "Magnetic field visualization fading",
+          "remotion_component": "MagneticFieldDecay",
+          "asset_references": ["3d_12", "motion_12"]
+        },
+        {
+          "shot_id": "shot_22",
+          "duration": 13,
+          "visual_description": "Atmospheric particles streaming away from Mars into space, solar wind stripping the atmosphere. Bucket with holes metaphor visualized.",
+          "shot_type": "wide",
+          "camera_movement": "tracking",
+          "composition": "Mars with particle stream to space",
+          "text_overlay": {
+            "content": "Atmosphere: Lost to Space",
+            "style": "Warning label",
+            "animation": "Particle trail",
+            "position": "top"
+          },
+          "animation_notes": "Dramatic particle system showing atmosphere loss",
+          "remotion_component": "AtmosphereLoss",
+          "asset_references": ["footage_12", "motion_13"]
+        }
+      ]
+    },
+    {
+      "scene_id": "scene_6",
+      "title": "Venus: Earth's Evil Twin Revealed",
+      "narrative": "Introduces Venus as potentially still geologically active. Magellan mission data reanalyzed reveals coronae, mantle plumes, and active geology.",
+      "duration": 80,
+      "timing": {
+        "start": 243,
+        "end": 323
+      },
+      "mood": "Mysterious, intriguing",
+      "pacing": "dynamic",
+      "transition": {
+        "type": "wipe",
+        "duration": 1
+      },
+      "voiceover_text": "Alright, and what about Venus and its potential for life? It has always looked like Earth's evil twin: poisonous air, crushing pressure, surface hot enough to melt lead. But NASA's Magellan mission back in the early 1990s collected some data that tells a completely different story. One where Venus might still be alive on the inside. Magellan arrived at Venus and did something no spacecraft had done before: it mapped the entire planet's surface and gravity field in detail. At the time, scientists mostly used the images to catalog craters and strange landforms. But now, with better models and computing power, researchers are re-reading that data and realizing Venus may be far more geologically active than anyone assumed. The biggest clue comes from massive features called coronae. These are huge, almost circular formations that can stretch dozens to hundreds of miles across. It's like a giant blister in the planet's crust. Venus doesn't have moving tectonic plates like Earth, but that doesn't mean nothing moves. Hot, buoyant material from deep inside the planet - the mantle - can push upward, warping and cracking the surface from below. When they combined Magellan's gravity data with its topography maps, scientists managed to peek beneath Venus's crust. They noticed hidden mantle plumes - rising columns of hot rock - that don't always show up in surface images alone. Around some coronae, researchers even found signs of subduction, where one section of crust sinks beneath another, plus something called lithospheric dripping, where dense surface material slowly sinks back into the mantle like cooling wax.",
+      "shots": [
+        {
+          "shot_id": "shot_23",
+          "duration": 10,
+          "visual_description": "Venus approach through its thick yellow clouds, stats overlay: 900°F surface, 90x Earth pressure, sulfuric acid atmosphere",
+          "shot_type": "wide",
+          "camera_movement": "dolly",
+          "composition": "Venus with atmospheric data",
+          "text_overlay": {
+            "content": "Venus: Earth's Evil Twin",
+            "style": "Ominous",
+            "animation": "Glitch effect",
+            "position": "center"
+          },
+          "animation_notes": "Menacing approach through toxic clouds",
+          "remotion_component": "VenusApproach",
+          "asset_references": ["footage_13", "3d_13"]
+        },
+        {
+          "shot_id": "shot_24",
+          "duration": 10,
+          "visual_description": "Archival footage/recreation of Magellan spacecraft arriving at Venus, radar mapping visualization",
+          "shot_type": "medium",
+          "camera_movement": "tracking",
+          "composition": "Spacecraft with radar waves",
+          "text_overlay": {
+            "content": "NASA Magellan Mission (1990-1994)",
+            "style": "Historical reference",
+            "animation": "Fade in",
+            "position": "lower_third"
+          },
+          "animation_notes": "Retro-futuristic mission recreation",
+          "remotion_component": "MagellanMission",
+          "asset_references": ["footage_14", "image_9"]
+        },
+        {
+          "shot_id": "shot_25",
+          "duration": 12,
+          "visual_description": "Radar map of Venus surface revealing coronae formations, highlighted and labeled. Zoom into specific corona showing circular blister structure.",
+          "shot_type": "tracking",
+          "camera_movement": "zoom",
+          "composition": "Radar imagery with highlights",
+          "text_overlay": {
+            "content": "Coronae: Giant Crustal Blisters",
+            "style": "Scientific label",
+            "animation": "Circle highlight",
+            "position": "following"
+          },
+          "animation_notes": "Radar data visualization with corona highlights",
+          "remotion_component": "VenusRadarMap",
+          "asset_references": ["image_10", "motion_14"]
+        },
+        {
+          "shot_id": "shot_26",
+          "duration": 15,
+          "visual_description": "Cross-section animation of Venus showing mantle plumes rising, pushing surface up to form coronae. No plate tectonics but still dynamic.",
+          "shot_type": "medium",
+          "camera_movement": "static",
+          "composition": "Cutaway diagram with animation",
+          "text_overlay": null,
+          "animation_notes": "Fluid dynamics visualization of mantle movement",
+          "remotion_component": "VenusMantlePlumes",
+          "asset_references": ["3d_14", "motion_15"]
+        },
+        {
+          "shot_id": "shot_27",
+          "duration": 10,
+          "visual_description": "Combined gravity + topography visualization revealing hidden mantle plumes beneath surface. Heat map overlay.",
+          "shot_type": "medium",
+          "camera_movement": "pan",
+          "composition": "Data overlay visualization",
+          "text_overlay": {
+            "content": "Hidden Mantle Plumes Detected",
+            "style": "Discovery announcement",
+            "animation": "Reveal",
+            "position": "top"
+          },
+          "animation_notes": "Scientific data visualization",
+          "remotion_component": "GravityTopographyMap",
+          "asset_references": ["image_11", "motion_16"]
+        },
+        {
+          "shot_id": "shot_28",
+          "duration": 12,
+          "visual_description": "Animation showing subduction and lithospheric dripping - crust sinking into mantle like wax dripping from candle",
+          "shot_type": "close_up",
+          "camera_movement": "static",
+          "composition": "Process diagram with metaphor",
+          "text_overlay": {
+            "content": "Lithospheric Dripping",
+            "style": "Process label",
+            "animation": "Drip animation",
+            "position": "bottom"
+          },
+          "animation_notes": "Wax drip metaphor visualization",
+          "remotion_component": "SubductionAnimation",
+          "asset_references": ["motion_17", "3d_15"]
+        },
+        {
+          "shot_id": "shot_29",
+          "duration": 11,
+          "visual_description": "Venus shown as geologically active world - surface glowing with internal heat, coronae pulsing subtly",
+          "shot_type": "wide",
+          "camera_movement": "dolly",
+          "composition": "Venus as living world",
+          "text_overlay": {
+            "content": "Venus: Still Alive Inside",
+            "style": "Revelation",
+            "animation": "Pulse glow",
+            "position": "center"
+          },
+          "animation_notes": "Venus reframed as dynamic planet",
+          "remotion_component": "LivingVenus",
+          "asset_references": ["3d_16"]
+        }
+      ]
+    },
+    {
+      "scene_id": "scene_7",
+      "title": "Venus as Young Earth",
+      "narrative": "Venus's coronae may resemble early Earth before plate tectonics. VERITAS mission will investigate further.",
+      "duration": 45,
+      "timing": {
+        "start": 323,
+        "end": 368
+      },
+      "mood": "Reflective, hopeful",
+      "pacing": "medium",
+      "transition": {
+        "type": "dissolve",
+        "duration": 1
+      },
+      "voiceover_text": "All this sounds cool, but it starts feeling way more personal when you find out Earth may have looked like this once. Coronae don't exist on modern Earth, but they might have formed billions of years ago, before plate tectonics fully took over. Studying Venus today could be like looking at a snapshot of Earth's deep past. And this is just the warm-up. NASA's VERITAS mission will return to Venus with modern radar, build 3D global maps, analyze surface chemistry, and measure the planet's gravity field in far greater detail - up to four times sharper than Magellan. If Venus is still shifting, dripping, and churning inside, VERITAS will catch it in the act.",
+      "shots": [
+        {
+          "shot_id": "shot_30",
+          "duration": 12,
+          "visual_description": "Split screen: Young Earth 4 billion years ago with corona-like features morphing into Venus's current surface",
+          "shot_type": "medium",
+          "camera_movement": "static",
+          "composition": "Time-split comparison",
+          "text_overlay": {
+            "content": "Earth's Deep Past = Venus Today?",
+            "style": "Question",
+            "animation": "Crossfade",
+            "position": "center"
+          },
+          "animation_notes": "Morphing transition between worlds",
+          "remotion_component": "EarthVenusParallel",
+          "asset_references": ["3d_17", "image_12"]
+        },
+        {
+          "shot_id": "shot_31",
+          "duration": 12,
+          "visual_description": "Earth timeline showing coronae phase → plate tectonics, with Venus frozen in earlier stage",
+          "shot_type": "wide",
+          "camera_movement": "tracking",
+          "composition": "Timeline visualization",
+          "text_overlay": null,
+          "animation_notes": "Animated timeline with geological evolution",
+          "remotion_component": "GeologicalTimeline",
+          "asset_references": ["motion_18", "image_13"]
+        },
+        {
+          "shot_id": "shot_32",
+          "duration": 10,
+          "visual_description": "VERITAS spacecraft concept approaching Venus, modern sleek design, radar instruments deploying",
+          "shot_type": "medium",
+          "camera_movement": "tracking",
+          "composition": "Spacecraft hero shot",
+          "text_overlay": {
+            "content": "NASA VERITAS Mission",
+            "style": "Mission branding",
+            "animation": "Slide in",
+            "position": "lower_third"
+          },
+          "animation_notes": "Exciting mission preview",
+          "remotion_component": "VERITASMission",
+          "asset_references": ["footage_15", "3d_18"]
+        },
+        {
+          "shot_id": "shot_33",
+          "duration": 11,
+          "visual_description": "VERITAS capabilities showcase: 3D mapping visualization, 4x resolution comparison with Magellan data",
+          "shot_type": "medium",
+          "camera_movement": "zoom",
+          "composition": "Before/after data comparison",
+          "text_overlay": {
+            "content": "4× Sharper Resolution",
+            "style": "Tech spec",
+            "animation": "Resolution enhancement",
+            "position": "center"
+          },
+          "animation_notes": "Data quality comparison visualization",
+          "remotion_component": "VERITASCapabilities",
+          "asset_references": ["motion_19", "image_14"]
+        }
+      ]
+    },
+    {
+      "scene_id": "scene_8",
+      "title": "Uranus: The Cosmic Mystery",
+      "narrative": "Voyager 2's 1986 flyby caught Uranus during a solar storm, meaning our understanding may be wrong. Uranus's weird magnetosphere might not be permanently broken.",
+      "duration": 70,
+      "timing": {
+        "start": 368,
+        "end": 438
+      },
+      "mood": "Mysterious, intriguing",
+      "pacing": "medium",
+      "transition": {
+        "type": "fade",
+        "duration": 1.5
+      },
+      "voiceover_text": "Venus isn't the only planet getting a second look thanks to dusty old data files. Back in 1986, Voyager 2 flew past Uranus and sent back a snapshot that confused everyone. Uranus looked like a cold, tilted, icy giant wrapped in one of the strangest magnetic bubbles ever seen. Its magnetosphere - the invisible magnetic shield around the planet - made no sense. It was tilted by about 59 degrees, shoved off-center inside the planet, and paired with a planet already lying on its side at a 98-degree tilt. Even weirder, Voyager 2 found that Uranus's magnetosphere was almost empty. Very little plasma hung around inside it. Instead, scientists saw dense belts of high-energy electrons, packed way tighter than expected. For decades, researchers assumed this was just how Uranus worked. A permanently broken magnetic system. But now, they reanalyzed Voyager 2's data with modern tools and decades of new knowledge about space weather. And it looks like Voyager 2 didn't catch Uranus in its normal state at all. It caught it when a solar storm was passing Uranus. So, Uranus might not be permanently weird. And since our entire understanding of Uranus is based on a single flyby during a cosmic storm, it could be hiding plenty of secrets.",
+      "shots": [
+        {
+          "shot_id": "shot_34",
+          "duration": 10,
+          "visual_description": "1986 archival-style footage of Voyager 2 approaching Uranus, retro NASA mission control aesthetic",
+          "shot_type": "medium",
+          "camera_movement": "static",
+          "composition": "Retro mission control with data",
+          "text_overlay": {
+            "content": "Voyager 2 - January 1986",
+            "style": "Retro computer font",
+            "animation": "CRT flicker",
+            "position": "top_left"
+          },
+          "animation_notes": "1980s aesthetic with CRT effects",
+          "remotion_component": "Voyager2Flashback",
+          "asset_references": ["footage_16", "image_15"]
+        },
+        {
+          "shot_id": "shot_35",
+          "duration": 12,
+          "visual_description": "Uranus revealed with its extreme 98° axial tilt visualized, planet literally lying on its side compared to other planets",
+          "shot_type": "wide",
+          "camera_movement": "pan",
+          "composition": "Uranus with tilt comparison to Earth",
+          "text_overlay": {
+            "content": "98° Axial Tilt",
+            "style": "Angle indicator",
+            "animation": "Rotation demonstration",
+            "position": "side"
+          },
+          "animation_notes": "Tilt comparison with normal planet orientation",
+          "remotion_component": "UranusTilt",
+          "asset_references": ["3d_19", "motion_20"]
+        },
+        {
+          "shot_id": "shot_36",
+          "duration": 14,
+          "visual_description": "Uranus's magnetosphere visualization - 59° tilted field lines, off-center positioning, compared to Earth's neat magnetic field",
+          "shot_type": "medium",
+          "camera_movement": "tracking",
+          "composition": "Magnetic field comparison",
+          "text_overlay": {
+            "content": "Magnetosphere: 59° Offset",
+            "style": "Data overlay",
+            "animation": "Field line animation",
+            "position": "bottom"
+          },
+          "animation_notes": "Complex magnetic field visualization",
+          "remotion_component": "UranusMagnetosphere",
+          "asset_references": ["3d_20", "motion_21"]
+        },
+        {
+          "shot_id": "shot_37",
+          "duration": 12,
+          "visual_description": "Interior of magnetosphere shown nearly empty with dense electron belts, compared to Earth's plasma-filled version",
+          "shot_type": "medium",
+          "camera_movement": "zoom",
+          "composition": "Cutaway comparison",
+          "text_overlay": {
+            "content": "Almost Empty Inside",
+            "style": "Mystery label",
+            "animation": "Fade reveal",
+            "position": "center"
+          },
+          "animation_notes": "Particle density visualization",
+          "remotion_component": "MagnetosphereInterior",
+          "asset_references": ["motion_22", "3d_21"]
+        },
+        {
+          "shot_id": "shot_38",
+          "duration": 12,
+          "visual_description": "Solar storm animation hitting Uranus during Voyager 2 flyby - the realization moment. Storm particles distorting normal magnetic field.",
+          "shot_type": "wide",
+          "camera_movement": "dynamic",
+          "composition": "Storm impact visualization",
+          "text_overlay": {
+            "content": "Caught in a Solar Storm",
+            "style": "Revelation",
+            "animation": "Impact flash",
+            "position": "center"
+          },
+          "animation_notes": "Dramatic solar wind impact animation",
+          "remotion_component": "SolarStormImpact",
+          "asset_references": ["footage_17", "motion_23"]
+        },
+        {
+          "shot_id": "shot_39",
+          "duration": 10,
+          "visual_description": "Question marks overlaying Uranus, implying we don't really know this planet. Voyager 2's brief flyby shown as tiny blip on timeline.",
+          "shot_type": "medium",
+          "camera_movement": "static",
+          "composition": "Mystery emphasis",
+          "text_overlay": {
+            "content": "One Flyby. One Storm. Decades of Assumptions.",
+            "style": "Provocative statement",
+            "animation": "Type on",
+            "position": "bottom"
+          },
+          "animation_notes": "Mystery and uncertainty emphasized",
+          "remotion_component": "UranusMysterious",
+          "asset_references": ["3d_22", "motion_24"]
+        }
+      ]
+    },
+    {
+      "scene_id": "scene_9",
+      "title": "Conclusion - Earth in the Phase",
+      "narrative": "Final synthesis: Solar system as graveyard of former Earths. Earth is in a phase, not a permanent state. Powerful, sobering conclusion.",
+      "duration": 43,
+      "timing": {
+        "start": 438,
+        "end": 481
+      },
+      "mood": "Philosophical, impactful",
+      "pacing": "slow",
+      "transition": {
+        "type": "dissolve",
+        "duration": 2
+      },
+      "voiceover_text": "Put all this together, and the Solar System starts to look less like a tidy family and more like a graveyard of transformed former Earths. And when scientists say Earth isn't a planet type, but a phase, they're not just being dramatic. Earth just happens to be the last one in the Solar System still holding the line.",
+      "shots": [
+        {
+          "shot_id": "shot_40",
+          "duration": 15,
+          "visual_description": "Slow pullback showing all planets: Mercury (dead), Venus (hellscape), Earth (alive), Mars (dead), with ghostly blue overlays showing their former Earth-like states",
+          "shot_type": "extreme_wide",
+          "camera_movement": "dolly",
+          "composition": "Solar system as memorial",
+          "text_overlay": null,
+          "animation_notes": "Haunting, beautiful visualization of planetary evolution",
+          "remotion_component": "SolarSystemGraveyard",
+          "asset_references": ["3d_23", "motion_25"]
+        },
+        {
+          "shot_id": "shot_41",
+          "duration": 12,
+          "visual_description": "Earth alone, glowing blue against the void. Text appears: 'Not a planet type. A phase.'",
+          "shot_type": "medium",
+          "camera_movement": "static",
+          "composition": "Earth isolated, dramatic",
+          "text_overlay": {
+            "content": "Not a Planet Type. A Phase.",
+            "style": "Powerful statement",
+            "animation": "Slow fade in",
+            "position": "center"
+          },
+          "animation_notes": "Impactful final statement",
+          "remotion_component": "EarthPhase",
+          "asset_references": ["footage_18", "motion_26"]
+        },
+        {
+          "shot_id": "shot_42",
+          "duration": 16,
+          "visual_description": "Final shot: Earth slowly rotating, but with a subtle time-lapse effect suggesting change is coming. Fade to black with channel logo.",
+          "shot_type": "wide",
+          "camera_movement": "static",
+          "composition": "Contemplative ending",
+          "text_overlay": {
+            "content": "The Last One Holding the Line",
+            "style": "Closing statement",
+            "animation": "Fade in, fade out",
+            "position": "bottom"
+          },
+          "animation_notes": "Lingering, emotional ending",
+          "remotion_component": "FinalEarth",
+          "asset_references": ["footage_1", "motion_27"]
+        }
+      ]
+    }
+  ],
+  "assets": {
+    "footage": [
+      {
+        "asset_id": "footage_1",
+        "type": "stock",
+        "description": "Earth from space, rotating slowly, blue marble view with visible continents and clouds",
+        "acquisition_method": "stock_library",
+        "search_keywords": ["earth from space", "blue marble", "planet earth rotation", "earth 4k", "earth satellite view"],
+        "ai_prompt": null,
+        "stock_platforms": ["storyblocks", "pexels"],
+        "technical_specs": {
+          "resolution": "3840x2160",
+          "format": "mp4",
+          "duration_needed": 30
+        },
+        "usage_notes": "Used in opening and closing shots"
+      },
+      {
+        "asset_id": "footage_2",
+        "type": "stock",
+        "description": "Milky Way galaxy time-lapse or animated star field",
+        "acquisition_method": "stock_library",
+        "search_keywords": ["milky way galaxy", "star field", "galaxy animation", "universe stars", "cosmos"],
+        "ai_prompt": null,
+        "stock_platforms": ["storyblocks"],
+        "technical_specs": {
+          "resolution": "3840x2160",
+          "format": "mp4",
+          "duration_needed": 15
+        },
+        "usage_notes": "Background for galaxy statistics"
+      },
+      {
+        "asset_id": "footage_3",
+        "type": "stock",
+        "description": "Europa moon surface or artistic render with ice cracks",
+        "acquisition_method": "stock_library",
+        "search_keywords": ["europa moon", "jupiter moon", "ice moon", "europa surface"],
+        "ai_prompt": null,
+        "stock_platforms": ["storyblocks"],
+        "technical_specs": {
+          "resolution": "1920x1080",
+          "format": "mp4",
+          "duration_needed": 8
+        },
+        "usage_notes": "Icy moon showcase"
+      },
+      {
+        "asset_id": "footage_4",
+        "type": "ai_generated",
+        "description": "Enceladus with water geysers erupting from surface",
+        "acquisition_method": "ai_generation",
+        "search_keywords": [],
+        "ai_prompt": "Cinematic footage of Enceladus moon orbiting Saturn, dramatic water geysers erupting from ice surface into space, backlit by distant sun, 4K ultra realistic space photography style, high detail",
+        "stock_platforms": [],
+        "technical_specs": {
+          "resolution": "1920x1080",
+          "format": "mp4",
+          "duration_needed": 8
+        },
+        "usage_notes": "Google Veo or Runway Gen-3 generation"
+      },
+      {
+        "asset_id": "footage_5",
+        "type": "stock",
+        "description": "Ganymede moon footage or artistic visualization",
+        "acquisition_method": "stock_library",
+        "search_keywords": ["ganymede moon", "jupiter moons", "ganymede surface"],
+        "ai_prompt": null,
+        "stock_platforms": ["storyblocks"],
+        "technical_specs": {
+          "resolution": "1920x1080",
+          "format": "mp4",
+          "duration_needed": 6
+        },
+        "usage_notes": "Icy moon sequence"
+      },
+      {
+        "asset_id": "footage_6",
+        "type": "stock",
+        "description": "Pluto and Ceres dwarf planet footage",
+        "acquisition_method": "stock_library",
+        "search_keywords": ["pluto planet", "ceres dwarf planet", "new horizons pluto", "pluto flyby"],
+        "ai_prompt": null,
+        "stock_platforms": ["storyblocks"],
+        "technical_specs": {
+          "resolution": "1920x1080",
+          "format": "mp4",
+          "duration_needed": 10
+        },
+        "usage_notes": "Dwarf planets with water signs"
+      },
+      {
+        "asset_id": "footage_7",
+        "type": "ai_generated",
+        "description": "Protoplanetary disk with dust and debris coalescing into planets",
+        "acquisition_method": "ai_generation",
+        "search_keywords": [],
+        "ai_prompt": "Cinematic animation of protoplanetary disk forming around young star, dust particles and debris coalescing into rocky planetesimals, dramatic lighting with orange and golden tones, ultra realistic space visualization, 4K",
+        "stock_platforms": [],
+        "technical_specs": {
+          "resolution": "1920x1080",
+          "format": "mp4",
+          "duration_needed": 12
+        },
+        "usage_notes": "Planet formation visualization"
+      },
+      {
+        "asset_id": "footage_8",
+        "type": "stock",
+        "description": "Supernova explosion in space",
+        "acquisition_method": "stock_library",
+        "search_keywords": ["supernova explosion", "star explosion", "stellar explosion", "supernova space"],
+        "ai_prompt": null,
+        "stock_platforms": ["storyblocks"],
+        "technical_specs": {
+          "resolution": "1920x1080",
+          "format": "mp4",
+          "duration_needed": 8
+        },
+        "usage_notes": "Heavy element origin"
+      },
+      {
+        "asset_id": "footage_9",
+        "type": "stock",
+        "description": "Mars from space, red planet approach",
+        "acquisition_method": "stock_library",
+        "search_keywords": ["mars planet", "mars from space", "red planet", "mars 4k", "mars approach"],
+        "ai_prompt": null,
+        "stock_platforms": ["storyblocks", "pexels"],
+        "technical_specs": {
+          "resolution": "3840x2160",
+          "format": "mp4",
+          "duration_needed": 15
+        },
+        "usage_notes": "Mars introduction shot"
+      },
+      {
+        "asset_id": "footage_10",
+        "type": "stock",
+        "description": "Mars surface aerial/orbital view showing terrain features",
+        "acquisition_method": "stock_library",
+        "search_keywords": ["mars surface", "mars terrain", "mars orbital", "mars landscape", "mars flyover"],
+        "ai_prompt": null,
+        "stock_platforms": ["storyblocks"],
+        "technical_specs": {
+          "resolution": "1920x1080",
+          "format": "mp4",
+          "duration_needed": 20
+        },
+        "usage_notes": "River delta and terrain sequences"
+      },
+      {
+        "asset_id": "footage_11",
+        "type": "ai_generated",
+        "description": "Dramatic flythrough of Valles Marineris canyon system",
+        "acquisition_method": "ai_generation",
+        "search_keywords": [],
+        "ai_prompt": "Epic cinematic flythrough of Valles Marineris canyon on Mars, camera diving into massive canyon system, red rocky walls towering on both sides, dramatic lighting with long shadows, dust particles in thin atmosphere, photorealistic 4K render",
+        "stock_platforms": [],
+        "technical_specs": {
+          "resolution": "1920x1080",
+          "format": "mp4",
+          "duration_needed": 15
+        },
+        "usage_notes": "Key visual for canyon section"
+      },
+      {
+        "asset_id": "footage_12",
+        "type": "ai_generated",
+        "description": "Mars atmospheric particles streaming away into space",
+        "acquisition_method": "ai_generation",
+        "search_keywords": [],
+        "ai_prompt": "Cinematic visualization of Mars losing its atmosphere, glowing particles streaming away from the planet into space, solar wind visible as orange streams stripping blue atmospheric particles, dramatic space view, 4K photorealistic",
+        "stock_platforms": [],
+        "technical_specs": {
+          "resolution": "1920x1080",
+          "format": "mp4",
+          "duration_needed": 13
+        },
+        "usage_notes": "Atmosphere loss visualization"
+      },
+      {
+        "asset_id": "footage_13",
+        "type": "stock",
+        "description": "Venus from space showing thick cloud cover",
+        "acquisition_method": "stock_library",
+        "search_keywords": ["venus planet", "venus clouds", "venus from space", "venus 4k"],
+        "ai_prompt": null,
+        "stock_platforms": ["storyblocks"],
+        "technical_specs": {
+          "resolution": "1920x1080",
+          "format": "mp4",
+          "duration_needed": 15
+        },
+        "usage_notes": "Venus introduction"
+      },
+      {
+        "asset_id": "footage_14",
+        "type": "stock",
+        "description": "Archival or recreated Magellan spacecraft footage",
+        "acquisition_method": "stock_library",
+        "search_keywords": ["magellan spacecraft", "nasa magellan", "venus spacecraft", "space probe"],
+        "ai_prompt": null,
+        "stock_platforms": ["storyblocks"],
+        "technical_specs": {
+          "resolution": "1920x1080",
+          "format": "mp4",
+          "duration_needed": 10
+        },
+        "usage_notes": "Historical mission reference"
+      },
+      {
+        "asset_id": "footage_15",
+        "type": "ai_generated",
+        "description": "VERITAS spacecraft concept approaching Venus",
+        "acquisition_method": "ai_generation",
+        "search_keywords": [],
+        "ai_prompt": "Modern NASA spacecraft approaching Venus, sleek design with extended radar arrays and solar panels, Venus visible in background with swirling clouds, cinematic space lighting, photorealistic 4K render",
+        "stock_platforms": [],
+        "technical_specs": {
+          "resolution": "1920x1080",
+          "format": "mp4",
+          "duration_needed": 10
+        },
+        "usage_notes": "Future mission preview"
+      },
+      {
+        "asset_id": "footage_16",
+        "type": "stock",
+        "description": "1980s NASA mission control aesthetic footage or recreation",
+        "acquisition_method": "stock_library",
+        "search_keywords": ["nasa 1980s", "mission control vintage", "space mission control", "voyager mission"],
+        "ai_prompt": null,
+        "stock_platforms": ["storyblocks"],
+        "technical_specs": {
+          "resolution": "1920x1080",
+          "format": "mp4",
+          "duration_needed": 10
+        },
+        "usage_notes": "Retro Voyager 2 flashback"
+      },
+      {
+        "asset_id": "footage_17",
+        "type": "ai_generated",
+        "description": "Solar storm/solar wind animation hitting Uranus",
+        "acquisition_method": "ai_generation",
+        "search_keywords": [],
+        "ai_prompt": "Dramatic visualization of solar storm particles reaching Uranus, orange and yellow plasma streams impacting the pale blue planet's magnetosphere, distortion effects visible around the planet, cinematic space view, 4K photorealistic",
+        "stock_platforms": [],
+        "technical_specs": {
+          "resolution": "1920x1080",
+          "format": "mp4",
+          "duration_needed": 12
+        },
+        "usage_notes": "Solar storm impact revelation"
+      },
+      {
+        "asset_id": "footage_18",
+        "type": "stock",
+        "description": "Earth final shot - contemplative, slowly rotating",
+        "acquisition_method": "stock_library",
+        "search_keywords": ["earth space", "earth cinematic", "planet earth final", "earth dramatic"],
+        "ai_prompt": null,
+        "stock_platforms": ["storyblocks", "pexels"],
+        "technical_specs": {
+          "resolution": "3840x2160",
+          "format": "mp4",
+          "duration_needed": 20
+        },
+        "usage_notes": "Closing contemplative shot"
+      }
+    ],
+    "images": [
+      {
+        "asset_id": "image_1",
+        "type": "photo",
+        "description": "High-res Earth from space still image for overlays",
+        "acquisition_method": "stock_library",
+        "search_keywords": ["earth high resolution", "blue marble earth", "earth nasa"],
+        "ai_prompt": null,
+        "stock_platforms": ["unsplash", "pexels"],
+        "creation_brief": null,
+        "technical_specs": {
+          "resolution": "4000x4000",
+          "format": "png",
+          "transparent_bg": true
+        },
+        "style_reference": "NASA Blue Marble imagery"
+      },
+      {
+        "asset_id": "image_2",
+        "type": "illustration",
+        "description": "Cross-section diagram of icy moon showing subsurface ocean",
+        "acquisition_method": "ai_generation",
+        "search_keywords": [],
+        "ai_prompt": "Scientific illustration cutaway diagram of Europa-like icy moon, showing thick ice shell on surface, dark subsurface ocean beneath, rocky core with radioactive heat at center, clean infographic style, labeled layers, dark blue and white color scheme",
+        "stock_platforms": [],
+        "creation_brief": "Create detailed cross-section showing ice → ocean → rocky core layers",
+        "technical_specs": {
+          "resolution": "2000x2000",
+          "format": "png",
+          "transparent_bg": true
+        },
+        "style_reference": "NASA educational infographics"
+      },
+      {
+        "asset_id": "image_3",
+        "type": "illustration",
+        "description": "Radioactive decay heat diagram for infographic",
+        "acquisition_method": "ai_generation",
+        "search_keywords": [],
+        "ai_prompt": "Clean infographic illustration showing radioactive elements releasing heat energy inside a planet, uranium and thorium atoms glowing with energy waves, cutaway view of planetary interior, scientific diagram style, warm orange and red tones",
+        "stock_platforms": [],
+        "creation_brief": null,
+        "technical_specs": {
+          "resolution": "1920x1080",
+          "format": "png",
+          "transparent_bg": true
+        },
+        "style_reference": "Modern scientific infographic"
+      },
+      {
+        "asset_id": "image_4",
+        "type": "illustration",
+        "description": "Mars water overlay map showing ancient ocean locations",
+        "acquisition_method": "ai_generation",
+        "search_keywords": [],
+        "ai_prompt": "Scientific map of Mars showing ancient water locations as blue overlay on red surface, northern hemisphere ocean highlighted, river channels visible, satellite map style, high detail topographic render",
+        "stock_platforms": [],
+        "creation_brief": null,
+        "technical_specs": {
+          "resolution": "2000x2000",
+          "format": "png",
+          "transparent_bg": true
+        },
+        "style_reference": "NASA Mars water maps"
+      },
+      {
+        "asset_id": "image_5",
+        "type": "photo",
+        "description": "Mars surface showing mineral deposits - hematite, clay",
+        "acquisition_method": "stock_library",
+        "search_keywords": ["mars surface minerals", "mars hematite", "mars clay deposits", "mars curiosity rover"],
+        "ai_prompt": null,
+        "stock_platforms": ["freepik"],
+        "creation_brief": null,
+        "technical_specs": {
+          "resolution": "1920x1080",
+          "format": "jpg",
+          "transparent_bg": false
+        },
+        "style_reference": "Mars rover imagery"
+      },
+      {
+        "asset_id": "image_6",
+        "type": "photo",
+        "description": "Grand Canyon aerial view for size comparison",
+        "acquisition_method": "stock_library",
+        "search_keywords": ["grand canyon aerial", "grand canyon from above", "grand canyon wide"],
+        "ai_prompt": null,
+        "stock_platforms": ["unsplash", "pexels"],
+        "creation_brief": null,
+        "technical_specs": {
+          "resolution": "1920x1080",
+          "format": "jpg",
+          "transparent_bg": false
+        },
+        "style_reference": null
+      },
+      {
+        "asset_id": "image_7",
+        "type": "photo",
+        "description": "Valles Marineris orbital image",
+        "acquisition_method": "stock_library",
+        "search_keywords": ["valles marineris", "mars canyon", "mars valles"],
+        "ai_prompt": null,
+        "stock_platforms": ["freepik"],
+        "creation_brief": null,
+        "technical_specs": {
+          "resolution": "1920x1080",
+          "format": "jpg",
+          "transparent_bg": false
+        },
+        "style_reference": "NASA/ESA Mars imagery"
+      },
+      {
+        "asset_id": "image_8",
+        "type": "illustration",
+        "description": "Blue Mars concept art - Mars 3 billion years ago with ocean",
+        "acquisition_method": "ai_generation",
+        "search_keywords": [],
+        "ai_prompt": "Photorealistic concept art of ancient Mars 3 billion years ago, blue ocean covering northern hemisphere, white clouds in thin atmosphere, coastlines visible, seen from space, dramatic lighting from sun, nostalgic and beautiful mood",
+        "stock_platforms": [],
+        "creation_brief": null,
+        "technical_specs": {
+          "resolution": "3840x2160",
+          "format": "png",
+          "transparent_bg": false
+        },
+        "style_reference": "NASA concept art style"
+      },
+      {
+        "asset_id": "image_9",
+        "type": "photo",
+        "description": "Magellan spacecraft archival image",
+        "acquisition_method": "web_search",
+        "search_keywords": ["magellan spacecraft nasa", "magellan venus probe"],
+        "ai_prompt": null,
+        "stock_platforms": [],
+        "creation_brief": null,
+        "technical_specs": {
+          "resolution": "1920x1080",
+          "format": "jpg",
+          "transparent_bg": false
+        },
+        "style_reference": "NASA archival"
+      },
+      {
+        "asset_id": "image_10",
+        "type": "photo",
+        "description": "Venus radar map from Magellan showing coronae",
+        "acquisition_method": "web_search",
+        "search_keywords": ["venus magellan radar", "venus coronae", "venus radar map"],
+        "ai_prompt": null,
+        "stock_platforms": [],
+        "creation_brief": null,
+        "technical_specs": {
+          "resolution": "1920x1080",
+          "format": "jpg",
+          "transparent_bg": false
+        },
+        "style_reference": "NASA radar imagery"
+      },
+      {
+        "asset_id": "image_11",
+        "type": "illustration",
+        "description": "Venus gravity and topography combined visualization",
+        "acquisition_method": "ai_generation",
+        "search_keywords": [],
+        "ai_prompt": "Scientific visualization combining gravity data and topography of Venus surface, heat map showing mantle plumes beneath crust, coronae features highlighted with contour lines, data visualization aesthetic with orange and blue gradients",
+        "stock_platforms": [],
+        "creation_brief": null,
+        "technical_specs": {
+          "resolution": "1920x1080",
+          "format": "png",
+          "transparent_bg": false
+        },
+        "style_reference": "Scientific data visualization"
+      },
+      {
+        "asset_id": "image_12",
+        "type": "illustration",
+        "description": "Young Earth 4 billion years ago with corona-like features",
+        "acquisition_method": "ai_generation",
+        "search_keywords": [],
+        "ai_prompt": "Artistic render of early Earth 4 billion years ago, showing corona-like geological features on surface before plate tectonics, orange molten areas visible, primitive ocean forming, dramatic volcanic landscape from space",
+        "stock_platforms": [],
+        "creation_brief": null,
+        "technical_specs": {
+          "resolution": "1920x1080",
+          "format": "png",
+          "transparent_bg": false
+        },
+        "style_reference": "NASA early Earth concept art"
+      },
+      {
+        "asset_id": "image_13",
+        "type": "illustration",
+        "description": "Earth geological timeline infographic",
+        "acquisition_method": "manual_creation",
+        "search_keywords": [],
+        "ai_prompt": null,
+        "stock_platforms": [],
+        "creation_brief": "Create horizontal timeline showing Earth's geological evolution from coronae phase to plate tectonics, with Venus shown frozen at earlier stage. Use warm-to-cool color gradient. Include key dates: 4.5 Ga, 3 Ga, present.",
+        "technical_specs": {
+          "resolution": "2560x720",
+          "format": "png",
+          "transparent_bg": true
+        },
+        "style_reference": "Modern infographic style"
+      },
+      {
+        "asset_id": "image_14",
+        "type": "illustration",
+        "description": "VERITAS resolution comparison before/after",
+        "acquisition_method": "manual_creation",
+        "search_keywords": [],
+        "ai_prompt": null,
+        "stock_platforms": [],
+        "creation_brief": "Split screen showing Magellan resolution vs VERITAS 4x improvement. Use actual radar data style with enhanced detail on VERITAS side.",
+        "technical_specs": {
+          "resolution": "1920x1080",
+          "format": "png",
+          "transparent_bg": false
+        },
+        "style_reference": "NASA data comparison graphics"
+      },
+      {
+        "asset_id": "image_15",
+        "type": "photo",
+        "description": "Voyager 2 spacecraft archival image",
+        "acquisition_method": "web_search",
+        "search_keywords": ["voyager 2 spacecraft", "voyager probe nasa", "voyager 1986"],
+        "ai_prompt": null,
+        "stock_platforms": [],
+        "creation_brief": null,
+        "technical_specs": {
+          "resolution": "1920x1080",
+          "format": "jpg",
+          "transparent_bg": false
+        },
+        "style_reference": "NASA archival"
+      }
+    ],
+    "motion_graphics": [
+      {
+        "asset_id": "motion_1",
+        "description": "Title card animation: 'The Shocking Idea' with cosmic particles",
+        "type": "title",
+        "remotion_template": "TitleReveal",
+        "animation_spec": "Text fades in with particle effects, subtle glow animation",
+        "design_brief": "Bold sans-serif font, white text on space background, particles floating around letters",
+        "complexity": "medium"
+      },
+      {
+        "asset_id": "motion_2",
+        "description": "Planet lifecycle morphing transition effect",
+        "type": "transition",
+        "remotion_template": "MorphTransition",
+        "animation_spec": "Smooth morphing between barren → water → life → death stages",
+        "design_brief": "Use interpolation between planet states, color transitions from brown to blue to green to red to brown",
+        "complexity": "high"
+      },
+      {
+        "asset_id": "motion_3",
+        "description": "Animated counter showing planet statistics",
+        "type": "infographic",
+        "remotion_template": "AnimatedCounter",
+        "animation_spec": "Number counter animating from 1/100 to 1/1, then multiplying to 100 billion",
+        "design_brief": "Large bold numbers with subtle glow, background star particles",
+        "complexity": "medium"
+      },
+      {
+        "asset_id": "motion_4",
+        "description": "Heat source diagram animation",
+        "type": "infographic",
+        "remotion_template": "DiagramReveal",
+        "animation_spec": "Elements animate in sequence: radioactive decay → tidal heating → combined warmth",
+        "design_brief": "Clean line art style with glowing energy effects",
+        "complexity": "medium"
+      },
+      {
+        "asset_id": "motion_5",
+        "description": "Element labels animation for supernova scene",
+        "type": "infographic",
+        "remotion_template": "LabelPopup",
+        "animation_spec": "Fe and Ni symbols flash and scatter from explosion point",
+        "design_brief": "Periodic table style labels with atomic glow",
+        "complexity": "low"
+      },
+      {
+        "asset_id": "motion_6",
+        "description": "Survivor reveal animation with fading silhouettes",
+        "type": "custom",
+        "remotion_template": "FadeOutSequence",
+        "animation_spec": "Mercury, Venus, Mars silhouettes fade while Earth brightens",
+        "design_brief": "Slightly melancholic mood, ghost-like fade effect",
+        "complexity": "medium"
+      },
+      {
+        "asset_id": "motion_7",
+        "description": "Water flow overlay animation for Mars rivers",
+        "type": "custom",
+        "remotion_template": "WaterOverlay",
+        "animation_spec": "Blue water particles flowing through Mars terrain channels",
+        "design_brief": "Semi-transparent water effect over real Mars imagery",
+        "complexity": "high"
+      },
+      {
+        "asset_id": "motion_8",
+        "description": "Mineral scan highlight animation",
+        "type": "custom",
+        "remotion_template": "ScanEffect",
+        "animation_spec": "Scanning line reveals mineral locations with pulse highlights",
+        "design_brief": "Scientific scan aesthetic with colored highlights",
+        "complexity": "medium"
+      },
+      {
+        "asset_id": "motion_9",
+        "description": "Size comparison scale animation",
+        "type": "infographic",
+        "remotion_template": "ScaleComparison",
+        "animation_spec": "Grand Canyon shrinks while Valles Marineris grows to show 10x difference",
+        "design_brief": "Split screen with animated scaling",
+        "complexity": "medium"
+      },
+      {
+        "asset_id": "motion_10",
+        "description": "Mars water flooding animation",
+        "type": "custom",
+        "remotion_template": "WaterFill",
+        "animation_spec": "Water level rises in Valles Marineris, then spills to flood northern hemisphere",
+        "design_brief": "Dramatic blue water spreading over red planet",
+        "complexity": "high"
+      },
+      {
+        "asset_id": "motion_11",
+        "description": "Planet size comparison with core cutaway",
+        "type": "infographic",
+        "remotion_template": "SizeCompare",
+        "animation_spec": "Earth and Mars shown side by side, scale reveals, then cutaway shows cores",
+        "design_brief": "Clean comparison with percentage labels",
+        "complexity": "medium"
+      },
+      {
+        "asset_id": "motion_12",
+        "description": "Magnetic field decay animation",
+        "type": "custom",
+        "remotion_template": "FieldLines",
+        "animation_spec": "Magnetic field lines around Mars weaken and fade over time",
+        "design_brief": "Blue field lines becoming translucent and breaking",
+        "complexity": "high"
+      },
+      {
+        "asset_id": "motion_13",
+        "description": "Atmospheric particle loss animation",
+        "type": "custom",
+        "remotion_template": "ParticleStream",
+        "animation_spec": "Blue particles streaming away from Mars into space, accelerating",
+        "design_brief": "Dramatic particle system with solar wind influence",
+        "complexity": "high"
+      },
+      {
+        "asset_id": "motion_14",
+        "description": "Corona highlight circles animation",
+        "type": "custom",
+        "remotion_template": "HighlightCircle",
+        "animation_spec": "Circles appear around coronae features on Venus map",
+        "design_brief": "Pulsing highlight circles with labels appearing",
+        "complexity": "low"
+      },
+      {
+        "asset_id": "motion_15",
+        "description": "Mantle plume rising animation",
+        "type": "custom",
+        "remotion_template": "FluidDynamics",
+        "animation_spec": "Hot material rising through mantle, pushing surface up",
+        "design_brief": "Red/orange gradient for hot material, animated flow",
+        "complexity": "high"
+      },
+      {
+        "asset_id": "motion_16",
+        "description": "Data overlay reveal animation",
+        "type": "custom",
+        "remotion_template": "DataReveal",
+        "animation_spec": "Heat map overlay fades in over topography",
+        "design_brief": "Scientific data visualization style",
+        "complexity": "medium"
+      },
+      {
+        "asset_id": "motion_17",
+        "description": "Lithospheric dripping animation",
+        "type": "custom",
+        "remotion_template": "DrippingEffect",
+        "animation_spec": "Crust material sinking into mantle like wax dripping",
+        "design_brief": "Slow, viscous dripping effect with heat gradient",
+        "complexity": "high"
+      },
+      {
+        "asset_id": "motion_18",
+        "description": "Geological timeline animation",
+        "type": "infographic",
+        "remotion_template": "Timeline",
+        "animation_spec": "Timeline scrolls showing Earth evolution, Venus marker stays fixed",
+        "design_brief": "Horizontal scroll with markers and labels",
+        "complexity": "medium"
+      },
+      {
+        "asset_id": "motion_19",
+        "description": "Resolution enhancement comparison animation",
+        "type": "infographic",
+        "remotion_template": "BeforeAfter",
+        "animation_spec": "Pixelated image sharpens 4x to show VERITAS capability",
+        "design_brief": "Split screen with resolution counter",
+        "complexity": "medium"
+      },
+      {
+        "asset_id": "motion_20",
+        "description": "Axial tilt demonstration animation",
+        "type": "infographic",
+        "remotion_template": "TiltCompare",
+        "animation_spec": "Earth at 23° compared to Uranus at 98°, rotation demonstrated",
+        "design_brief": "Side-by-side with angle indicators",
+        "complexity": "medium"
+      },
+      {
+        "asset_id": "motion_21",
+        "description": "Magnetosphere field line animation",
+        "type": "custom",
+        "remotion_template": "MagneticField3D",
+        "animation_spec": "Complex field lines showing 59° offset and irregular shape",
+        "design_brief": "Blue/purple field lines with comparison to Earth's neat field",
+        "complexity": "high"
+      },
+      {
+        "asset_id": "motion_22",
+        "description": "Empty magnetosphere interior visualization",
+        "type": "custom",
+        "remotion_template": "ParticleDensity",
+        "animation_spec": "Sparse particles inside Uranus magnetosphere vs dense Earth comparison",
+        "design_brief": "Particle density visualization with labels",
+        "complexity": "high"
+      },
+      {
+        "asset_id": "motion_23",
+        "description": "Solar storm impact animation",
+        "type": "custom",
+        "remotion_template": "StormImpact",
+        "animation_spec": "Orange solar wind particles hitting and distorting magnetosphere",
+        "design_brief": "Dramatic impact with distortion wave effects",
+        "complexity": "high"
+      },
+      {
+        "asset_id": "motion_24",
+        "description": "Mystery question marks overlay",
+        "type": "custom",
+        "remotion_template": "MysteryOverlay",
+        "animation_spec": "Question marks fade in around Uranus with glitch effects",
+        "design_brief": "Stylized question marks with subtle animation",
+        "complexity": "low"
+      },
+      {
+        "asset_id": "motion_25",
+        "description": "Solar system graveyard visualization",
+        "type": "custom",
+        "remotion_template": "GhostOverlay",
+        "animation_spec": "Ghostly blue overlays showing former Earth-like states of planets",
+        "design_brief": "Haunting, beautiful visualization with transparency effects",
+        "complexity": "high"
+      },
+      {
+        "asset_id": "motion_26",
+        "description": "Final statement text animation",
+        "type": "title",
+        "remotion_template": "TextReveal",
+        "animation_spec": "Text fades in word by word with subtle glow",
+        "design_brief": "Powerful typography, centered, slow reveal",
+        "complexity": "low"
+      },
+      {
+        "asset_id": "motion_27",
+        "description": "End card with channel branding",
+        "type": "title",
+        "remotion_template": "EndCard",
+        "animation_spec": "Logo fade in with subscribe animation",
+        "design_brief": "Clean end card with social links",
+        "complexity": "low"
+      }
+    ],
+    "3d_assets": [
+      {
+        "asset_id": "3d_1",
+        "description": "Solar system planets lineup - all 8 planets in order",
+        "type": "model",
+        "acquisition_method": "stock_model",
+        "search_keywords": ["solar system 3d", "planets 3d model", "solar system pack"],
+        "modeling_brief": null,
+        "technical_specs": {
+          "polygon_count": "medium",
+          "format": "gltf",
+          "textures_needed": true
+        }
+      },
+      {
+        "asset_id": "3d_2",
+        "description": "Generic rocky planet for lifecycle animation (morphable)",
+        "type": "model",
+        "acquisition_method": "stock_model",
+        "search_keywords": ["rocky planet 3d", "earth-like planet 3d", "exoplanet model"],
+        "modeling_brief": null,
+        "technical_specs": {
+          "polygon_count": "medium",
+          "format": "gltf",
+          "textures_needed": true
+        }
+      },
+      {
+        "asset_id": "3d_3",
+        "description": "Europa cross-section model with layers",
+        "type": "model",
+        "acquisition_method": "manual_modeling",
+        "search_keywords": [],
+        "modeling_brief": "Create cross-section of Europa showing: ice shell (white/blue), subsurface ocean (dark blue), rocky core (brown). Make each layer separable for animation.",
+        "technical_specs": {
+          "polygon_count": "low",
+          "format": "gltf",
+          "textures_needed": true
+        }
+      },
+      {
+        "asset_id": "3d_4",
+        "description": "Pluto and Ceres models with internal glow",
+        "type": "model",
+        "acquisition_method": "stock_model",
+        "search_keywords": ["pluto 3d model", "ceres 3d model", "dwarf planet 3d"],
+        "modeling_brief": null,
+        "technical_specs": {
+          "polygon_count": "medium",
+          "format": "gltf",
+          "textures_needed": true
+        }
+      },
+      {
+        "asset_id": "3d_5",
+        "description": "Protoplanetary disk environment",
+        "type": "environment",
+        "acquisition_method": "manual_modeling",
+        "search_keywords": [],
+        "modeling_brief": "Create protoplanetary disk with dust, debris, and forming planetesimals. Include young star at center. Particle system for dust.",
+        "technical_specs": {
+          "polygon_count": "high",
+          "format": "blend",
+          "textures_needed": true
+        }
+      },
+      {
+        "asset_id": "3d_6",
+        "description": "Terrestrial planet formation scene - Mercury, Venus, Earth, Mars forming",
+        "type": "animation",
+        "acquisition_method": "manual_modeling",
+        "search_keywords": [],
+        "modeling_brief": "Scene showing 4 rocky planets forming from same disk material with visual threads connecting them. Animated formation process.",
+        "technical_specs": {
+          "polygon_count": "medium",
+          "format": "blend",
+          "textures_needed": true
+        }
+      },
+      {
+        "asset_id": "3d_7",
+        "description": "Earth survivor scene with fading planet silhouettes",
+        "type": "animation",
+        "acquisition_method": "manual_modeling",
+        "search_keywords": [],
+        "modeling_brief": "Earth centered with Mercury, Venus, Mars as ghost silhouettes that fade. Earth glows brighter as others disappear.",
+        "technical_specs": {
+          "polygon_count": "medium",
+          "format": "blend",
+          "textures_needed": true
+        }
+      },
+      {
+        "asset_id": "3d_8",
+        "description": "Valles Marineris canyon flythrough environment",
+        "type": "environment",
+        "acquisition_method": "manual_modeling",
+        "search_keywords": [],
+        "modeling_brief": "Detailed Valles Marineris canyon environment for camera flythrough. Use Mars terrain data if available. Include layered canyon walls.",
+        "technical_specs": {
+          "polygon_count": "high",
+          "format": "blend",
+          "textures_needed": true
+        }
+      },
+      {
+        "asset_id": "3d_9",
+        "description": "Mars globe with water fill animation",
+        "type": "animation",
+        "acquisition_method": "manual_modeling",
+        "search_keywords": [],
+        "modeling_brief": "Mars globe with animated water filling Valles Marineris then flooding northern hemisphere. Shader-based water effect.",
+        "technical_specs": {
+          "polygon_count": "medium",
+          "format": "blend",
+          "textures_needed": true
+        }
+      },
+      {
+        "asset_id": "3d_10",
+        "description": "Blue Mars render - ancient Mars with ocean",
+        "type": "model",
+        "acquisition_method": "manual_modeling",
+        "search_keywords": [],
+        "modeling_brief": "Beautiful render of Mars 3 billion years ago: northern ocean, scattered clouds, coastlines visible. Heroic planet shot style.",
+        "technical_specs": {
+          "polygon_count": "medium",
+          "format": "blend",
+          "textures_needed": true
+        }
+      },
+      {
+        "asset_id": "3d_11",
+        "description": "Earth and Mars size comparison with core cutaway",
+        "type": "model",
+        "acquisition_method": "manual_modeling",
+        "search_keywords": [],
+        "modeling_brief": "Side-by-side Earth and Mars at accurate scale. Both have cutaway showing core structure (similar composition).",
+        "technical_specs": {
+          "polygon_count": "medium",
+          "format": "gltf",
+          "textures_needed": true
+        }
+      },
+      {
+        "asset_id": "3d_12",
+        "description": "Mars magnetic field visualization",
+        "type": "animation",
+        "acquisition_method": "manual_modeling",
+        "search_keywords": [],
+        "modeling_brief": "Mars with visible magnetic field lines (like Earth's dipole). Animation shows field weakening and disappearing over time.",
+        "technical_specs": {
+          "polygon_count": "low",
+          "format": "blend",
+          "textures_needed": false
+        }
+      },
+      {
+        "asset_id": "3d_13",
+        "description": "Venus with thick atmosphere layers",
+        "type": "model",
+        "acquisition_method": "stock_model",
+        "search_keywords": ["venus 3d", "venus atmosphere", "venus planet model"],
+        "modeling_brief": null,
+        "technical_specs": {
+          "polygon_count": "medium",
+          "format": "gltf",
+          "textures_needed": true
+        }
+      },
+      {
+        "asset_id": "3d_14",
+        "description": "Venus cross-section with mantle plumes",
+        "type": "animation",
+        "acquisition_method": "manual_modeling",
+        "search_keywords": [],
+        "modeling_brief": "Venus cutaway showing crust, mantle, core. Animated mantle plumes rising and pushing surface up to form coronae.",
+        "technical_specs": {
+          "polygon_count": "medium",
+          "format": "blend",
+          "textures_needed": true
+        }
+      },
+      {
+        "asset_id": "3d_15",
+        "description": "Subduction and lithospheric dripping visualization",
+        "type": "animation",
+        "acquisition_method": "manual_modeling",
+        "search_keywords": [],
+        "modeling_brief": "Close-up of Venus crust showing subduction (one plate sinking under another) and lithospheric dripping (wax-like sinking).",
+        "technical_specs": {
+          "polygon_count": "medium",
+          "format": "blend",
+          "textures_needed": true
+        }
+      },
+      {
+        "asset_id": "3d_16",
+        "description": "Venus as geologically active world",
+        "type": "model",
+        "acquisition_method": "manual_modeling",
+        "search_keywords": [],
+        "modeling_brief": "Venus render showing planet as dynamic world - subtle internal glow, coronae features pulsing with heat.",
+        "technical_specs": {
+          "polygon_count": "medium",
+          "format": "blend",
+          "textures_needed": true
+        }
+      },
+      {
+        "asset_id": "3d_17",
+        "description": "Young Earth with corona-like features",
+        "type": "model",
+        "acquisition_method": "manual_modeling",
+        "search_keywords": [],
+        "modeling_brief": "Earth 4 billion years ago - orange molten areas, corona-like volcanic features, primitive ocean starting to form.",
+        "technical_specs": {
+          "polygon_count": "medium",
+          "format": "blend",
+          "textures_needed": true
+        }
+      },
+      {
+        "asset_id": "3d_18",
+        "description": "VERITAS spacecraft model",
+        "type": "model",
+        "acquisition_method": "manual_modeling",
+        "search_keywords": [],
+        "modeling_brief": "Modern NASA spacecraft design based on VERITAS mission concepts. Include radar arrays, solar panels, communication dish.",
+        "technical_specs": {
+          "polygon_count": "medium",
+          "format": "gltf",
+          "textures_needed": true
+        }
+      },
+      {
+        "asset_id": "3d_19",
+        "description": "Uranus with extreme axial tilt",
+        "type": "model",
+        "acquisition_method": "stock_model",
+        "search_keywords": ["uranus 3d", "uranus planet model", "ice giant 3d"],
+        "modeling_brief": null,
+        "technical_specs": {
+          "polygon_count": "medium",
+          "format": "gltf",
+          "textures_needed": true
+        }
+      },
+      {
+        "asset_id": "3d_20",
+        "description": "Uranus magnetosphere visualization",
+        "type": "animation",
+        "acquisition_method": "manual_modeling",
+        "search_keywords": [],
+        "modeling_brief": "Uranus with 59° tilted, off-center magnetosphere. Field lines shown as blue curves. Compare to neat Earth magnetosphere.",
+        "technical_specs": {
+          "polygon_count": "low",
+          "format": "blend",
+          "textures_needed": false
+        }
+      },
+      {
+        "asset_id": "3d_21",
+        "description": "Magnetosphere interior particle visualization",
+        "type": "animation",
+        "acquisition_method": "manual_modeling",
+        "search_keywords": [],
+        "modeling_brief": "Cutaway of Uranus magnetosphere showing sparse plasma vs dense electron belts. Contrast with Earth's plasma-filled version.",
+        "technical_specs": {
+          "polygon_count": "low",
+          "format": "blend",
+          "textures_needed": false
+        }
+      },
+      {
+        "asset_id": "3d_22",
+        "description": "Mysterious Uranus with question marks",
+        "type": "model",
+        "acquisition_method": "stock_model",
+        "search_keywords": ["uranus 3d"],
+        "modeling_brief": null,
+        "technical_specs": {
+          "polygon_count": "medium",
+          "format": "gltf",
+          "textures_needed": true
+        }
+      },
+      {
+        "asset_id": "3d_23",
+        "description": "Solar system graveyard scene - all planets with ghost overlays",
+        "type": "animation",
+        "acquisition_method": "manual_modeling",
+        "search_keywords": [],
+        "modeling_brief": "All rocky planets shown with ghostly blue overlays indicating their former Earth-like states. Earth brightest, others faded. Memorial/graveyard aesthetic.",
+        "technical_specs": {
+          "polygon_count": "high",
+          "format": "blend",
+          "textures_needed": true
+        }
+      }
+    ]
+  },
+  "audio": {
+    "music": [
+      {
+        "track_id": "music_1",
+        "purpose": "main_soundtrack",
+        "duration": 546,
+        "mood": "Epic, mysterious, contemplative",
+        "genre": "Cinematic ambient/orchestral",
+        "tempo": "variable",
+        "energy_level": "building",
+        "suno_prompt": "Epic cinematic ambient orchestral soundtrack, mysterious space exploration theme, starts with soft ethereal pads, builds with subtle strings and deep bass, contemplative piano moments, dramatic swells during revelations, awe-inspiring yet melancholic undertones, Hans Zimmer inspired, 9 minutes, dynamic range from whisper-quiet to powerful crescendos",
+        "reference_tracks": [
+          "Interstellar - Cornfield Chase (Hans Zimmer)",
+          "Cosmos Theme - Alan Silvestri",
+          "The Martian - Making Water (Harry Gregson-Williams)"
+        ],
+        "timing": {
+          "start": 0,
+          "end": 546,
+          "fade_in": 3,
+          "fade_out": 5
+        },
+        "alternative_sources": ["epidemic_sound", "artlist"]
+      },
+      {
+        "track_id": "music_2",
+        "purpose": "intro",
+        "duration": 28,
+        "mood": "Mysterious, attention-grabbing",
+        "genre": "Cinematic tension",
+        "tempo": "slow",
+        "energy_level": "low",
+        "suno_prompt": "Dark mysterious intro music, space documentary style, deep bass drone with subtle high-frequency tension, whispered synth textures, building anticipation, 30 seconds, no drums initially",
+        "reference_tracks": [],
+        "timing": {
+          "start": 0,
+          "end": 28,
+          "fade_in": 1,
+          "fade_out": 2
+        },
+        "alternative_sources": ["epidemic_sound"]
+      },
+      {
+        "track_id": "music_3",
+        "purpose": "stinger",
+        "duration": 3,
+        "mood": "Revelation, impact",
+        "genre": "Cinematic hit",
+        "tempo": "medium",
+        "energy_level": "high",
+        "suno_prompt": "Short cinematic impact stinger, dramatic reveal sound, deep brass hit with reverb tail, epic revelation moment, 3 seconds",
+        "reference_tracks": [],
+        "timing": {
+          "start": 0,
+          "end": 3,
+          "fade_in": 0,
+          "fade_out": 1
+        },
+        "alternative_sources": ["epidemic_sound"]
+      }
+    ],
+    "sound_effects": [
+      {
+        "sfx_id": "sfx_1",
+        "description": "Deep space ambience - low rumble with subtle high frequencies",
+        "timing": 0,
+        "search_keywords": ["space ambience", "cosmic rumble", "deep space drone"],
+        "sources": ["freesound", "epidemic_sound"]
+      },
+      {
+        "sfx_id": "sfx_2",
+        "description": "Whoosh transition - cinematic scene change",
+        "timing": 28,
+        "search_keywords": ["cinematic whoosh", "transition swoosh", "epic transition"],
+        "sources": ["freesound", "zapsplat"]
+      },
+      {
+        "sfx_id": "sfx_3",
+        "description": "Water flowing/rushing - for Mars ocean scenes",
+        "timing": 150,
+        "search_keywords": ["ocean waves", "water flowing", "rushing water"],
+        "sources": ["freesound"]
+      },
+      {
+        "sfx_id": "sfx_4",
+        "description": "Geological rumble - for plate tectonics/volcano scenes",
+        "timing": 260,
+        "search_keywords": ["earth rumble", "geological movement", "tectonic sound"],
+        "sources": ["freesound", "epidemic_sound"]
+      },
+      {
+        "sfx_id": "sfx_5",
+        "description": "Solar wind/plasma - ethereal energy sound",
+        "timing": 380,
+        "search_keywords": ["solar wind", "plasma sound", "energy crackling"],
+        "sources": ["freesound"]
+      },
+      {
+        "sfx_id": "sfx_6",
+        "description": "UI/data sounds - for infographic animations",
+        "timing": 0,
+        "search_keywords": ["data beep", "ui sound", "holographic interface"],
+        "sources": ["freesound", "zapsplat"]
+      },
+      {
+        "sfx_id": "sfx_7",
+        "description": "Impact/reveal hit - for dramatic moments",
+        "timing": 0,
+        "search_keywords": ["cinematic hit", "impact sound", "dramatic reveal"],
+        "sources": ["epidemic_sound"]
+      },
+      {
+        "sfx_id": "sfx_8",
+        "description": "Retro computer beeps - for Voyager 2 flashback",
+        "timing": 368,
+        "search_keywords": ["retro computer", "80s computer beep", "vintage tech sound"],
+        "sources": ["freesound"]
+      }
+    ],
+    "voiceover": {
+      "required": true,
+      "script": "Full script provided - 9:06:08 total duration",
+      "style": "Documentary narrator - authoritative yet conversational, sense of wonder, occasional playful moments",
+      "voice_type": "Male or Female - warm, clear, engaging",
+      "ai_voice_service": "human_recording",
+      "timing_markers": [
+        {"timestamp": 0, "text": "Scene 1: Hook - Earth isn't special"},
+        {"timestamp": 28, "text": "Scene 2: Earth-like planets are common"},
+        {"timestamp": 83, "text": "Scene 3: Solar System's failed Earths"},
+        {"timestamp": 123, "text": "Scene 4: Mars the blue planet"},
+        {"timestamp": 208, "text": "Scene 5: Why Mars died"},
+        {"timestamp": 243, "text": "Scene 6: Venus revealed"},
+        {"timestamp": 323, "text": "Scene 7: Venus as young Earth"},
+        {"timestamp": 368, "text": "Scene 8: Uranus mystery"},
+        {"timestamp": 438, "text": "Scene 9: Conclusion"}
+      ],
+      "notes": "User has indicated voiceover is already recorded at 9:06:08 total length (24fps, 16:9)"
+    }
+  },
+  "workflow": {
+    "automated_tasks": [
+      {
+        "task_id": "auto_1",
+        "description": "Search and download stock footage from Storyblocks/Pexels",
+        "agent": "asset_gatherer",
+        "dependencies": [],
+        "estimated_time": "2 hours"
+      },
+      {
+        "task_id": "auto_2",
+        "description": "Generate AI footage using Google Veo/Runway for custom shots",
+        "agent": "asset_gatherer",
+        "dependencies": ["auto_1"],
+        "estimated_time": "4 hours"
+      },
+      {
+        "task_id": "auto_3",
+        "description": "Generate AI images using Midjourney for illustrations",
+        "agent": "asset_gatherer",
+        "dependencies": [],
+        "estimated_time": "3 hours"
+      },
+      {
+        "task_id": "auto_4",
+        "description": "Download stock images and NASA archival materials",
+        "agent": "asset_gatherer",
+        "dependencies": [],
+        "estimated_time": "1 hour"
+      },
+      {
+        "task_id": "auto_5",
+        "description": "Search and download sound effects",
+        "agent": "asset_gatherer",
+        "dependencies": [],
+        "estimated_time": "1 hour"
+      },
+      {
+        "task_id": "auto_6",
+        "description": "Generate music tracks using Suno AI",
+        "agent": "asset_gatherer",
+        "dependencies": [],
+        "estimated_time": "2 hours"
+      },
+      {
+        "task_id": "auto_7",
+        "description": "Generate Remotion components based on spec",
+        "agent": "video_assembler",
+        "dependencies": ["auto_1", "auto_2", "auto_3", "auto_4"],
+        "estimated_time": "4 hours"
+      },
+      {
+        "task_id": "auto_8",
+        "description": "Assemble video sequences in Remotion",
+        "agent": "video_assembler",
+        "dependencies": ["auto_7", "human_1", "human_2"],
+        "estimated_time": "3 hours"
+      }
+    ],
+    "human_tasks": [
+      {
+        "task_id": "human_1",
+        "description": "Create custom 3D planetary models and animations",
+        "skill_required": "3d_artist",
+        "priority": "blocking",
+        "estimated_time": "16 hours",
+        "brief": "Create 3D assets for: protoplanetary disk, Mars water flooding, Venus cross-section with mantle plumes, Uranus magnetosphere visualization, solar system graveyard scene. See 3d_assets section for detailed specs. Export as GLTF/Blend with textures."
+      },
+      {
+        "task_id": "human_2",
+        "description": "Create complex motion graphics for scientific visualizations",
+        "skill_required": "motion_designer",
+        "priority": "high",
+        "estimated_time": "12 hours",
+        "brief": "Create motion graphics for: magnetic field decay, atmospheric particle loss, water flow overlays, mantle plume animations. Work in After Effects, export as ProRes with alpha for Remotion integration."
+      },
+      {
+        "task_id": "human_3",
+        "description": "Create infographic illustrations",
+        "skill_required": "illustrator",
+        "priority": "medium",
+        "estimated_time": "6 hours",
+        "brief": "Create clean infographic illustrations: Earth geological timeline, VERITAS resolution comparison, planet cross-sections. Modern scientific illustration style."
+      },
+      {
+        "task_id": "human_4",
+        "description": "Final video review and polish",
+        "skill_required": "video_editor",
+        "priority": "low",
+        "estimated_time": "4 hours",
+        "brief": "Review assembled Remotion output, add final transitions, color grade, ensure audio sync with voiceover, export final deliverable."
+      }
+    ],
+    "folder_structure": {
+      "project_root": "planets_former_earths",
+      "subfolders": {
+        "footage": "assets/footage",
+        "images": "assets/images",
+        "motion_graphics": "assets/motion",
+        "audio": "assets/audio",
+        "remotion_src": "src",
+        "renders": "out",
+        "archive": "archive"
+      }
+    }
+  },
+  "remotion_config": {
+    "composition_name": "PlanetsFormerEarths",
+    "width": 1920,
+    "height": 1080,
+    "fps": 24,
+    "durationInFrames": 13112,
+    "components_needed": [
+      "PlanetHero",
+      "SolarSystemOverview",
+      "PlanetLifecycle",
+      "GalaxyStats",
+      "PlanetCrossSection",
+      "MoonGallery",
+      "DwarfPlanetReveal",
+      "HeatSourceDiagram",
+      "PlanetFormation",
+      "TerrestrialFormation",
+      "SupernovaElements",
+      "SurvivorReveal",
+      "MarsApproach",
+      "MarsRiverDelta",
+      "MineralScan",
+      "VallesFlythrough",
+      "CanyonComparison",
+      "MarsFlood",
+      "BlueMarsReveal",
+      "PlanetSizeCompare",
+      "MagneticFieldDecay",
+      "AtmosphereLoss",
+      "VenusApproach",
+      "MagellanMission",
+      "VenusRadarMap",
+      "VenusMantlePlumes",
+      "GravityTopographyMap",
+      "SubductionAnimation",
+      "LivingVenus",
+      "EarthVenusParallel",
+      "GeologicalTimeline",
+      "VERITASMission",
+      "VERITASCapabilities",
+      "Voyager2Flashback",
+      "UranusTilt",
+      "UranusMagnetosphere",
+      "MagnetosphereInterior",
+      "SolarStormImpact",
+      "UranusMysterious",
+      "SolarSystemGraveyard",
+      "EarthPhase",
+      "FinalEarth",
+      "VideoClip",
+      "TextReveal",
+      "LowerThird",
+      "AnimatedBar",
+      "CircleBadge"
+    ],
+    "sequences": [
+      {"name": "Scene1_Hook", "from": 0, "durationInFrames": 672, "component": "Scene1Hook"},
+      {"name": "Scene2_EarthLike", "from": 672, "durationInFrames": 1320, "component": "Scene2EarthLike"},
+      {"name": "Scene3_FailedEarths", "from": 1992, "durationInFrames": 960, "component": "Scene3FailedEarths"},
+      {"name": "Scene4_Mars", "from": 2952, "durationInFrames": 2040, "component": "Scene4Mars"},
+      {"name": "Scene5_MarsDeath", "from": 4992, "durationInFrames": 840, "component": "Scene5MarsDeath"},
+      {"name": "Scene6_Venus", "from": 5832, "durationInFrames": 1920, "component": "Scene6Venus"},
+      {"name": "Scene7_VenusEarth", "from": 7752, "durationInFrames": 1080, "component": "Scene7VenusEarth"},
+      {"name": "Scene8_Uranus", "from": 8832, "durationInFrames": 1680, "component": "Scene8Uranus"},
+      {"name": "Scene9_Conclusion", "from": 10512, "durationInFrames": 2600, "component": "Scene9Conclusion"}
+    ],
+    "assets_import_paths": {
+      "footage": "./public/footage",
+      "images": "./public/images",
+      "motion": "./public/motion",
+      "audio": "./public/audio",
+      "voiceover": "./public/audio/voiceover"
+    }
+  }
+}

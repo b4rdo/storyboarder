@@ -1,0 +1,9 @@
+# Ignore everything
+*
+
+# But include these files
+!.gitignore
+!storyboarder.html
+!production_spec_planets.json
+!production_summary.md
+!README.md

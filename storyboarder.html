@@ -1,0 +1,3889 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Storyboarder</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-dark: #1a1a2e;
+            --bg-card: #16213e;
+            --bg-hover: #1f3460;
+            --accent: #e94560;
+            --accent-hover: #ff6b6b;
+            --text-primary: #eaeaea;
+            --text-secondary: #a0a0a0;
+            --border: #2a2a4a;
+            --success: #4ade80;
+            --warning: #fbbf24;
+            --ai-purple: #c084fc;
+            --ai-purple-bg: #3b1f4a;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--bg-card) 0%, #0f0f23 100%);
+            padding: 20px 30px;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 1800px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .project-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .project-title h1 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .project-title .badge {
+            background: var(--accent);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .project-meta {
+            display: flex;
+            gap: 20px;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-hover);
+        }
+
+        .btn-secondary {
+            background: var(--bg-hover);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background: #2a4a7a;
+        }
+
+        .btn-sm {
+            padding: 6px 12px;
+            font-size: 0.8rem;
+        }
+
+        /* Progress Bar */
+        .progress-section {
+            background: var(--bg-card);
+            padding: 15px 30px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .progress-container {
+            max-width: 1800px;
+            margin: 0 auto;
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 0.85rem;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: var(--border);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent), #ff8a80);
+            border-radius: 4px;
+            transition: width 0.3s ease;
+        }
+
+        /* View Tabs */
+        .view-tabs {
+            background: var(--bg-card);
+            padding: 10px 30px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .tabs-container {
+            max-width: 1800px;
+            margin: 0 auto;
+            display: flex;
+            gap: 5px;
+        }
+
+        .tab {
+            padding: 10px 20px;
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+
+        .tab:hover {
+            background: var(--bg-hover);
+            color: var(--text-primary);
+        }
+
+        .tab.active {
+            background: var(--accent);
+            color: white;
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: 1800px;
+            margin: 0 auto;
+            padding: 20px 30px;
+        }
+
+        /* Scene Section */
+        .scene-section {
+            margin-bottom: 40px;
+        }
+
+        .scene-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 20px;
+            background: linear-gradient(90deg, var(--bg-card), transparent);
+            border-left: 4px solid var(--accent);
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 20px;
+            cursor: pointer;
+        }
+
+        .scene-header:hover {
+            background: linear-gradient(90deg, var(--bg-hover), transparent);
+        }
+
+        .scene-title-group {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .scene-number {
+            background: var(--accent);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .scene-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .scene-meta {
+            display: flex;
+            gap: 20px;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+
+        .scene-progress {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .scene-progress-bar {
+            width: 100px;
+            height: 6px;
+            background: var(--border);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .scene-progress-fill {
+            height: 100%;
+            background: var(--success);
+            transition: width 0.3s;
+        }
+
+        /* Shot Grid */
+        .shots-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 20px;
+        }
+
+        /* Shot Card */
+        .shot-card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            transition: all 0.2s;
+        }
+
+        .shot-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .shot-card.completed {
+            border-color: var(--success);
+        }
+
+        /* Asset Preview Area */
+        .asset-preview {
+            aspect-ratio: 16/9;
+            background: #0a0a1a;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .asset-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .asset-preview video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .asset-placeholder {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-secondary);
+            padding: 20px;
+            text-align: center;
+        }
+
+        .asset-placeholder svg {
+            width: 48px;
+            height: 48px;
+            opacity: 0.5;
+        }
+
+        .upload-zone {
+            position: absolute;
+            inset: 0;
+            background: rgba(233, 69, 96, 0.1);
+            border: 2px dashed var(--accent);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .shot-card.drag-over .upload-zone {
+            display: flex;
+        }
+
+        .shot-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .shot-duration {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+        }
+
+        .shot-status {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .shot-status.pending {
+            background: var(--warning);
+            color: #000;
+        }
+
+        .shot-status.completed {
+            background: var(--success);
+            color: #000;
+        }
+
+        /* Shot Info */
+        .shot-info {
+            padding: 15px;
+        }
+
+        .shot-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 10px;
+        }
+
+        .shot-title {
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .shot-type {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            background: var(--bg-hover);
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+
+        .shot-description {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+            margin-bottom: 12px;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        /* Asset Requirements */
+        .asset-requirements {
+            border-top: 1px solid var(--border);
+            padding-top: 12px;
+            margin-top: 12px;
+        }
+
+        .asset-req-title {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .asset-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 10px;
+        }
+
+        .asset-tag {
+            font-size: 0.7rem;
+            padding: 3px 8px;
+            border-radius: 4px;
+            background: var(--bg-hover);
+            color: var(--text-secondary);
+        }
+
+        .asset-tag.stock { background: #1e3a5f; color: #60a5fa; }
+        .asset-tag.ai { background: #3b1f4a; color: #c084fc; }
+        .asset-tag.motion { background: #1f3d1f; color: #86efac; }
+        .asset-tag._3d { background: #4a3b1f; color: #fcd34d; }
+
+        /* AI Prompt Section */
+        .ai-prompt-section {
+            margin-top: 10px;
+        }
+
+        .ai-prompt-label {
+            font-size: 0.75rem;
+            color: #c084fc;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .ai-prompt {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            background: #1a1030;
+            padding: 10px;
+            border-radius: 6px;
+            border-left: 2px solid #c084fc;
+            line-height: 1.4;
+            max-height: 100px;
+            overflow-y: auto;
+        }
+
+        /* Upload Button */
+        .upload-btn {
+            width: 100%;
+            padding: 10px;
+            background: var(--bg-hover);
+            border: 1px dashed var(--border);
+            border-radius: 6px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+            margin-top: 10px;
+        }
+
+        .upload-btn:hover {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+        }
+
+        /* Text Overlay Preview */
+        .text-overlay-preview {
+            margin-top: 10px;
+            padding: 8px 10px;
+            background: rgba(233, 69, 96, 0.1);
+            border-radius: 6px;
+            border-left: 2px solid var(--accent);
+        }
+
+        .text-overlay-label {
+            font-size: 0.7rem;
+            color: var(--accent);
+            margin-bottom: 4px;
+            text-transform: uppercase;
+        }
+
+        .text-overlay-content {
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: var(--bg-card);
+            border-radius: 16px;
+            max-width: 800px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            border: 1px solid var(--border);
+        }
+
+        .modal-header {
+            padding: 20px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h2 {
+            font-size: 1.2rem;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-size: 1.5rem;
+            padding: 5px;
+        }
+
+        .modal-close:hover {
+            color: var(--accent);
+        }
+
+        .modal-body {
+            padding: 20px;
+        }
+
+        .modal-preview {
+            aspect-ratio: 16/9;
+            background: #0a0a1a;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .modal-preview img, .modal-preview video {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .detail-section {
+            margin-bottom: 20px;
+        }
+
+        .detail-section h3 {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .detail-section p {
+            line-height: 1.6;
+        }
+
+        .detail-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .detail-item {
+            background: var(--bg-hover);
+            padding: 12px;
+            border-radius: 8px;
+        }
+
+        .detail-item label {
+            display: block;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            margin-bottom: 4px;
+        }
+
+        .detail-item span {
+            font-weight: 500;
+        }
+
+        textarea.notes-input {
+            width: 100%;
+            min-height: 100px;
+            background: var(--bg-dark);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 12px;
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 0.9rem;
+            resize: vertical;
+        }
+
+        textarea.notes-input:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        /* Assets View */
+        .assets-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .asset-card {
+            background: var(--bg-card);
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        .asset-card-preview {
+            aspect-ratio: 16/9;
+            background: #0a0a1a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .asset-card-info {
+            padding: 12px;
+        }
+
+        .asset-card-id {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        .asset-card-desc {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+
+        /* Timeline View */
+        .timeline-view {
+            display: none;
+        }
+
+        .timeline-view.active {
+            display: block;
+        }
+
+        .timeline-container {
+            overflow-x: auto;
+            padding: 20px 0;
+        }
+
+        .timeline {
+            display: flex;
+            gap: 2px;
+            min-width: max-content;
+        }
+
+        .timeline-shot {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            padding: 8px;
+            min-width: 80px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .timeline-shot:hover {
+            border-color: var(--accent);
+        }
+
+        .timeline-shot.completed {
+            background: rgba(74, 222, 128, 0.1);
+            border-color: var(--success);
+        }
+
+        .timeline-shot-id {
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        .timeline-shot-duration {
+            font-size: 0.65rem;
+            color: var(--text-secondary);
+        }
+
+        /* Hidden file input */
+        .hidden-input {
+            display: none;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-dark); }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content { flex-direction: column; align-items: flex-start; }
+            .shots-grid { grid-template-columns: 1fr; }
+            .detail-grid { grid-template-columns: 1fr; }
+        }
+
+        /* Loading State */
+        .loading {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 400px;
+            color: var(--text-secondary);
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-secondary);
+        }
+
+        .empty-state h3 {
+            margin-bottom: 10px;
+            color: var(--text-primary);
+        }
+
+        /* Generate Button */
+        .generate-btn {
+            width: 100%;
+            padding: 10px;
+            background: linear-gradient(135deg, var(--ai-purple-bg), #2d1a3e);
+            border: 1px solid var(--ai-purple);
+            border-radius: 6px;
+            color: var(--ai-purple);
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.2s;
+            margin-top: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .generate-btn:hover {
+            background: var(--ai-purple);
+            color: white;
+            box-shadow: 0 0 20px rgba(192, 132, 252, 0.3);
+        }
+
+        .generate-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .generate-btn.generating {
+            background: var(--ai-purple-bg);
+            border-color: var(--ai-purple);
+            animation: pulse-glow 1.5s ease-in-out infinite;
+        }
+
+        /* Video from image button */
+        .video-btn {
+            width: 100%;
+            padding: 10px;
+            background: linear-gradient(135deg, #1a2a3e, #1a3a4e);
+            border: 1px solid #38bdf8;
+            border-radius: 6px;
+            color: #38bdf8;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.2s;
+            margin-top: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .video-btn:hover {
+            background: #38bdf8;
+            color: white;
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.3);
+        }
+
+        .video-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+        /* Download button */
+        .download-btn {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: rgba(0,0,0,0.7);
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            z-index: 5;
+        }
+
+        .download-btn:hover {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 5px rgba(192, 132, 252, 0.2); }
+            50% { box-shadow: 0 0 20px rgba(192, 132, 252, 0.5); }
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .spinner {
+            width: 14px;
+            height: 14px;
+            border: 2px solid transparent;
+            border-top-color: currentColor;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            display: inline-block;
+        }
+
+        /* Generate All Bar */
+        .generate-all-bar {
+            background: linear-gradient(135deg, var(--ai-purple-bg), #1a1030);
+            border: 1px solid var(--ai-purple);
+            border-radius: 10px;
+            padding: 15px 20px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        .generate-all-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--ai-purple);
+            font-size: 0.9rem;
+        }
+
+        .generate-all-info strong {
+            color: var(--text-primary);
+        }
+
+        .generate-all-btn {
+            padding: 10px 24px;
+            background: var(--ai-purple);
+            border: none;
+            border-radius: 8px;
+            color: white;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .generate-all-btn:hover {
+            background: #a855f7;
+            box-shadow: 0 0 20px rgba(192, 132, 252, 0.4);
+        }
+
+        .generate-all-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+        /* Settings Modal */
+        .settings-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 20px;
+        }
+
+        .settings-overlay.active { display: flex; }
+
+        .settings-modal {
+            background: var(--bg-card);
+            border-radius: 16px;
+            max-width: 500px;
+            width: 100%;
+            border: 1px solid var(--border);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .settings-modal .modal-header {
+            padding: 20px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .settings-modal .modal-body { padding: 20px; }
+
+        .form-group { margin-bottom: 16px; }
+        .form-group label { display: block; font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 6px; }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 10px 12px;
+            background: var(--bg-dark);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 0.9rem;
+        }
+
+        .form-group input:focus, .form-group select:focus { outline: none; border-color: var(--ai-purple); }
+        .form-group .hint { font-size: 0.75rem; color: var(--text-secondary); margin-top: 4px; }
+
+        .api-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            margin-bottom: 16px;
+        }
+
+        .api-status.connected { background: rgba(74, 222, 128, 0.1); color: var(--success); border: 1px solid rgba(74, 222, 128, 0.3); }
+        .api-status.disconnected { background: rgba(251, 191, 36, 0.1); color: var(--warning); border: 1px solid rgba(251, 191, 36, 0.3); }
+
+        /* Generation Log */
+        .gen-log {
+            max-height: 200px;
+            overflow-y: auto;
+            background: var(--bg-dark);
+            border-radius: 8px;
+            padding: 10px;
+            margin-top: 10px;
+            font-family: 'Cascadia Code', 'Fira Code', monospace;
+            font-size: 0.75rem;
+            line-height: 1.6;
+            display: none;
+        }
+
+        .gen-log.active { display: block; }
+        .gen-log-entry { color: var(--text-secondary); }
+        .gen-log-entry.success { color: var(--success); }
+        .gen-log-entry.error { color: var(--accent); }
+        .gen-log-entry.info { color: var(--ai-purple); }
+
+        /* Generating overlay */
+        .generating-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(26, 16, 48, 0.85);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            color: var(--ai-purple);
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .generating-overlay .spinner { width: 30px; height: 30px; border-width: 3px; }
+
+        /* Toast notifications */
+        .toast-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .toast {
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            animation: toast-in 0.3s ease, toast-out 0.3s ease 4s forwards;
+            max-width: 400px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+        }
+
+        .toast.success { background: rgba(74, 222, 128, 0.15); border: 1px solid var(--success); color: var(--success); }
+        .toast.error { background: rgba(233, 69, 96, 0.15); border: 1px solid var(--accent); color: var(--accent); }
+        .toast.info { background: rgba(192, 132, 252, 0.15); border: 1px solid var(--ai-purple); color: var(--ai-purple); }
+
+        @keyframes toast-in { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+        @keyframes toast-out { from { transform: translateX(0); opacity: 1; } to { transform: translateX(100%); opacity: 0; } }
+
+        /* Prompt editor */
+        .prompt-editor {
+            width: 100%;
+            min-height: 80px;
+            background: var(--bg-dark);
+            border: 1px solid var(--ai-purple);
+            border-radius: 8px;
+            padding: 10px;
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 0.85rem;
+            resize: vertical;
+            line-height: 1.5;
+        }
+
+        .prompt-editor:focus { outline: none; border-color: #a855f7; box-shadow: 0 0 10px rgba(192, 132, 252, 0.2); }
+
+        .model-select {
+            padding: 6px 10px;
+            background: var(--bg-dark);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            color: var(--text-primary);
+            font-size: 0.8rem;
+            cursor: pointer;
+        }
+
+        /* Drop Zone for initial load */
+        .drop-zone-full {
+            border: 3px dashed var(--border);
+            border-radius: 20px;
+            padding: 80px 40px;
+            margin: 40px auto;
+            max-width: 600px;
+            transition: all 0.3s;
+        }
+
+        .drop-zone-full:hover, body.dragging .drop-zone-full { border-color: var(--accent); background: rgba(233, 69, 96, 0.05); }
+        .drop-zone-full svg { width: 80px; height: 80px; margin-bottom: 20px; opacity: 0.5; }
+        .drop-zone-full h2 { font-size: 1.5rem; margin-bottom: 10px; }
+        .drop-zone-full p { margin-bottom: 20px; }
+        body.dragging .drop-zone-full { transform: scale(1.02); }
+
+        /* ========== SPLIT GENERATE BUTTON ========== */
+        .gen-split {
+            display: flex;
+            margin-top: 6px;
+            gap: 0;
+        }
+        .gen-split .generate-btn {
+            margin-top: 0;
+            border-top-right-radius: 0;
+            border-bottom-right-radius: 0;
+            flex: 1;
+        }
+        .gen-split-toggle {
+            width: 34px;
+            background: linear-gradient(135deg, var(--ai-purple-bg), #2d1a3e);
+            border: 1px solid var(--ai-purple);
+            border-left: none;
+            border-radius: 0 6px 6px 0;
+            color: var(--ai-purple);
+            cursor: pointer;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            position: relative;
+        }
+        .gen-split-toggle:hover { background: var(--ai-purple); color: white; }
+        .gen-split-dropdown {
+            position: absolute;
+            bottom: 100%;
+            right: 0;
+            background: var(--bg-card);
+            border: 1px solid var(--ai-purple);
+            border-radius: 8px;
+            overflow: hidden;
+            display: none;
+            min-width: 160px;
+            z-index: 50;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.4);
+        }
+        .gen-split-dropdown.open { display: block; }
+        .gen-split-dropdown button {
+            width: 100%;
+            padding: 10px 14px;
+            background: transparent;
+            border: none;
+            color: var(--text-primary);
+            text-align: left;
+            font-size: 0.83rem;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+        .gen-split-dropdown button:hover { background: var(--ai-purple-bg); }
+
+        /* ========== LIST VIEW ========== */
+        .list-view-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .list-view-table th {
+            text-align: left;
+            padding: 10px 15px;
+            border-bottom: 2px solid var(--border);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            letter-spacing: 0.5px;
+        }
+        .list-view-table td {
+            padding: 10px 15px;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.85rem;
+            vertical-align: middle;
+        }
+        .list-view-table tr {
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+        .list-view-table tbody tr:hover {
+            background: var(--bg-hover);
+        }
+        .list-thumb {
+            width: 80px;
+            height: 45px;
+            background: #0a0a1a;
+            border-radius: 4px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .list-thumb img, .list-thumb video { width: 100%; height: 100%; object-fit: cover; }
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+        .status-dot.done { background: var(--success); }
+        .status-dot.empty { background: var(--warning); }
+        .status-dot.has-video { background: #38bdf8; }
+
+        /* ========== FOCUS VIEW ========== */
+        .focus-view {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+        .focus-nav {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            width: 100%;
+            justify-content: center;
+        }
+        .focus-nav-btn {
+            padding: 12px 24px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-primary);
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.2s;
+        }
+        .focus-nav-btn:hover { border-color: var(--accent); background: var(--bg-hover); }
+        .focus-nav-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+        .focus-card {
+            width: 100%;
+            max-width: 1100px;
+            background: var(--bg-card);
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            overflow: hidden;
+        }
+        .focus-preview {
+            width: 100%;
+            aspect-ratio: 16/9;
+            background: #0a0a1a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+        .focus-preview img, .focus-preview video { max-width: 100%; max-height: 100%; object-fit: contain; }
+        .focus-body {
+            padding: 24px;
+        }
+        .focus-shot-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        .focus-shot-desc {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+
+        /* Variants grid in focus view */
+        .variants-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 12px;
+            margin-top: 12px;
+        }
+        .variant-card {
+            background: #0a0a1a;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 2px solid var(--border);
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+        }
+        .variant-card:hover { border-color: var(--ai-purple); transform: scale(1.02); }
+        .variant-card.selected { border-color: var(--success); box-shadow: 0 0 16px rgba(74, 222, 128, 0.3); }
+        .variant-card img, .variant-card video { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; }
+        .variant-card .variant-label {
+            padding: 6px 10px;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .variant-card .variant-select-badge {
+            background: var(--success);
+            color: #000;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-weight: 700;
+        }
+
+        /* ========== HIERARCHY / BREADCRUMB ========== */
+        .breadcrumb-bar {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 12px 0;
+            margin-bottom: 16px;
+            font-size: 0.85rem;
+            flex-wrap: wrap;
+        }
+        .breadcrumb-item {
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: color 0.15s;
+            padding: 4px 8px;
+            border-radius: 4px;
+        }
+        .breadcrumb-item:hover { color: var(--accent); background: var(--bg-hover); }
+        .breadcrumb-item.current { color: var(--text-primary); font-weight: 600; cursor: default; }
+        .breadcrumb-item.current:hover { background: transparent; }
+        .breadcrumb-sep { color: var(--border); font-size: 0.7rem; }
+
+        /* Level cards (parts, segments, scenes) */
+        .level-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+            overflow: hidden;
+        }
+        .level-card:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 4px 20px rgba(0,0,0,0.3); }
+        .level-card-header { display: flex; justify-content: space-between; align-items: start; margin-bottom: 12px; }
+        .level-card-title { font-size: 1.1rem; font-weight: 600; }
+        .level-card-subtitle { font-size: 0.8rem; color: var(--text-secondary); margin-top: 4px; }
+        .level-card-stats { display: flex; gap: 12px; font-size: 0.8rem; color: var(--text-secondary); margin-top: 10px; }
+        .level-card-stat { display: flex; align-items: center; gap: 4px; }
+        .level-card-progress { margin-top: 12px; }
+        .level-card-progress-bar { height: 4px; background: var(--border); border-radius: 2px; overflow: hidden; }
+        .level-card-progress-fill { height: 100%; background: var(--success); transition: width 0.3s; }
+        .level-card-vo { font-size: 0.8rem; color: var(--text-secondary); line-height: 1.6; margin-top: 10px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+        .level-cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(400px, 1fr)); gap: 16px; }
+
+        /* GVS Category Badges */
+        .gvs-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .gvs-badge.hook { background: rgba(239,68,68,0.2); color: #f87171; border: 1px solid rgba(239,68,68,0.3); }
+        .gvs-badge.explainer { background: rgba(59,130,246,0.2); color: #60a5fa; border: 1px solid rgba(59,130,246,0.3); }
+        .gvs-badge.three-d { background: rgba(251,191,36,0.2); color: #fbbf24; border: 1px solid rgba(251,191,36,0.3); }
+        .gvs-badge.montage { background: rgba(168,85,247,0.2); color: #c084fc; border: 1px solid rgba(168,85,247,0.3); }
+        .gvs-badge.card { background: rgba(34,197,94,0.2); color: #4ade80; border: 1px solid rgba(34,197,94,0.3); }
+        .gvs-badge.slide { background: rgba(236,72,153,0.2); color: #f472b6; border: 1px solid rgba(236,72,153,0.3); }
+        .gvs-badge.head { background: rgba(251,146,60,0.2); color: #fb923c; border: 1px solid rgba(251,146,60,0.3); }
+        .gvs-badge.map { background: rgba(45,212,191,0.2); color: #2dd4bf; border: 1px solid rgba(45,212,191,0.3); }
+
+        /* File manager */
+        .file-manager { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+        .file-manager-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+        .file-manager-header h3 { font-size: 0.85rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.5px; }
+        .file-item { display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; background: var(--bg-hover); border-radius: 6px; margin-bottom: 6px; font-size: 0.85rem; }
+        .file-item-name { color: var(--text-primary); font-weight: 500; }
+        .file-item-remove { background: none; border: none; color: var(--accent); cursor: pointer; font-size: 0.8rem; padding: 4px 8px; border-radius: 4px; }
+        .file-item-remove:hover { background: rgba(233,69,96,0.15); }
+
+        /* VO sync highlight */
+        .vo-sync-line { font-size: 0.75rem; color: var(--accent); font-style: italic; margin-top: 4px; display: flex; align-items: start; gap: 5px; padding: 6px 8px; background: rgba(233,69,96,0.08); border-radius: 6px; margin-bottom: 8px; line-height: 1.4; }
+        .vo-sync-line svg { flex-shrink: 0; margin-top: 2px; }
+
+        /* Camera property badges */
+        .cam-badge { font-size: 0.65rem; padding: 2px 7px; border-radius: 4px; background: rgba(160,160,160,0.1); border: 1px solid rgba(160,160,160,0.2); color: var(--text-secondary); text-transform: capitalize; white-space: nowrap; }
+
+        /* Audio panel */
+        .audio-panel { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 16px; }
+        .audio-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+        .audio-card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+        .audio-card-title { font-size: 1rem; font-weight: 600; }
+        .audio-card-meta { font-size: 0.8rem; color: var(--text-secondary); }
+        .suno-prompt { background: var(--ai-purple-bg); border: 1px solid rgba(192,132,252,0.2); border-radius: 8px; padding: 10px 12px; margin-top: 10px; font-size: 0.8rem; color: var(--ai-purple); line-height: 1.5; }
+        .sfx-list { display: flex; flex-direction: column; gap: 8px; }
+        .sfx-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: var(--bg-hover); border-radius: 8px; font-size: 0.85rem; }
+        .sfx-timing { font-size: 0.75rem; color: var(--text-secondary); }
+
+        /* Workflow panel */
+        .workflow-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        @media (max-width: 768px) { .workflow-grid { grid-template-columns: 1fr; } }
+        .task-list { display: flex; flex-direction: column; gap: 8px; }
+        .task-item { display: flex; align-items: start; gap: 10px; padding: 10px 14px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; }
+        .task-item-icon { flex-shrink: 0; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; }
+        .task-item-icon.auto { background: rgba(192,132,252,0.2); color: var(--ai-purple); }
+        .task-item-icon.human { background: rgba(59,130,246,0.2); color: #60a5fa; }
+        .task-item-body { flex: 1; }
+        .task-item-name { font-size: 0.9rem; font-weight: 500; }
+        .task-item-desc { font-size: 0.75rem; color: var(--text-secondary); margin-top: 3px; line-height: 1.4; }
+        .task-item-tools { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 6px; }
+        .task-tool-tag { font-size: 0.65rem; padding: 2px 6px; border-radius: 3px; background: rgba(160,160,160,0.1); color: var(--text-secondary); }
+    </style>
+</head>
+<body>
+    <div id="app">
+        <div class="loading">Loading project data...</div>
+    </div>
+
+    <!-- Shot Detail Modal -->
+    <div class="modal-overlay" id="shotModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="modalTitle">Shot Details</h2>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+            </div>
+        </div>
+    </div>
+
+    <input type="file" id="globalFileInput" class="hidden-input" accept="image/*,video/*">
+
+    <!-- Settings Modal -->
+    <div class="settings-overlay" id="settingsModal">
+        <div class="settings-modal">
+            <div class="modal-header">
+                <h2>AI Generation Settings</h2>
+                <button class="modal-close" onclick="closeSettings()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="apiStatus" class="api-status disconnected">
+                    <span>No API key configured</span>
+                </div>
+                <div class="form-group">
+                    <label>Replicate API Token</label>
+                    <input type="password" id="replicateKeyInput" placeholder="r8_xxxxxxxxxxxxxxxxxxxxxxxx"
+                           onchange="saveApiKey(this.value)">
+                    <div class="hint">Get your token at replicate.com/account/api-tokens</div>
+                </div>
+                <div class="form-group">
+                    <label>CORS Proxy</label>
+                    <div class="hint" style="margin-top: 0;">Run <code style="background: var(--bg-dark); padding: 2px 6px; border-radius: 4px;">node proxy.mjs</code> in the storyboarder folder before generating. The proxy runs on localhost:9876.</div>
+                </div>
+                <div class="form-group">
+                    <label>Image Model</label>
+                    <select id="imageModelSelect" onchange="saveSettings()">
+                        <option value="black-forest-labs/flux-schnell">Flux Schnell (Fast)</option>
+                        <option value="black-forest-labs/flux-1.1-pro">Flux 1.1 Pro (Quality)</option>
+                        <option value="black-forest-labs/flux-dev">Flux Dev (Balanced)</option>
+                        <option value="google/nano-banana">Gemini Flash Image (Google)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Video Model</label>
+                    <select id="videoModelSelect" onchange="saveSettings()">
+                        <option value="minimax/video-01-live">Minimax Video-01-Live</option>
+                        <option value="wavespeedai/wan-2.1-t2v-480p">Wan 2.1 T2V (Fast)</option>
+                        <option value="kwaivgi/kling-v2.6">Kling v2.6 Pro (1080p + Audio)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Image Aspect Ratio</label>
+                    <select id="aspectRatioSelect" onchange="saveSettings()">
+                        <option value="16:9" selected>16:9 (Landscape)</option>
+                        <option value="9:16">9:16 (Portrait)</option>
+                        <option value="1:1">1:1 (Square)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Video Duration (Kling v2.6)</label>
+                    <select id="videoDurationSelect" onchange="saveSettings()">
+                        <option value="5" selected>5 seconds</option>
+                        <option value="10">10 seconds</option>
+                    </select>
+                </div>
+                <div class="form-group" style="display: flex; align-items: center; gap: 10px;">
+                    <input type="checkbox" id="generateAudioCheck" onchange="saveSettings()" style="width: 18px; height: 18px; accent-color: var(--ai-purple);">
+                    <label for="generateAudioCheck" style="cursor: pointer;">Generate audio in video (Kling v2.6) — OFF = silent video, cheaper</label>
+                </div>
+                <button class="btn btn-primary" style="width: 100%; margin-top: 10px;" onclick="closeSettings()">Done</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ======== GLOBAL STATE ========
+        let projectData = null;
+        let uploadedAssets = {};         // shot_id -> { url, type, filename, source, model, prompt }
+        let shotNotes = {};              // shot_id -> notes string
+        let customPrompts = {};          // shot_id -> prompt string (user-editable)
+        let shotVariants = {};           // shot_id -> [ { url, type, model, prompt, timestamp }, ... ]
+        let currentUploadShotId = null;
+        let currentView = 'storyboard'; // storyboard | timeline | list | focus | assets
+
+        // Focus view state
+        let focusIndex = 0;             // index into allShots array
+
+        // ======== MULTI-FILE & HIERARCHY ========
+        let loadedSpecFiles = [];        // Array of { filename, data } — raw loaded spec JSONs
+        let navPath = [];                // Drill-down path: e.g. ['part:0', 'segment:2', 'scene:scene_3_1']
+        // navPath empty = show project overview (parts)
+        // navPath = ['part:0'] = show segments in first part
+        // navPath = ['part:0','segment:segment_3'] = show scenes in segment_3
+        // navPath = ['part:0','segment:segment_3','scene:scene_3_1'] = show shots in scene_3_1
+
+        // Build the hierarchy from projectData (supports both old flat and new GVS formats)
+        function buildHierarchy() {
+            if (!projectData) return null;
+            const gvs = projectData.gvs_structure;
+            if (gvs && gvs.halves && gvs.segments) {
+                // New GVS format — build from gvs_structure
+                const parts = gvs.halves.map(half => {
+                    const segments = gvs.segments
+                        .filter(seg => half.segments.includes(seg.id))
+                        .map(seg => {
+                            const scenes = projectData.scenes.filter(sc => seg.scenes.includes(sc.scene_id));
+                            return { ...seg, scenes, shotCount: scenes.reduce((n, s) => n + s.shots.length, 0) };
+                        });
+                    const allScenes = segments.flatMap(seg => seg.scenes);
+                    return {
+                        ...half, segments,
+                        sceneCount: allScenes.length,
+                        shotCount: allScenes.reduce((n, s) => n + s.shots.length, 0)
+                    };
+                });
+                return {
+                    whole: gvs.the_whole,
+                    parts,
+                    totalScenes: projectData.scenes.length,
+                    totalShots: projectData.scenes.reduce((n, s) => n + s.shots.length, 0)
+                };
+            }
+            // Old format or no gvs_structure — create a single part with scenes as "segments"
+            const scenes = projectData.scenes || [];
+            const singlePart = {
+                id: 'all', name: 'Full Video',
+                duration_seconds: projectData.metadata?.duration_estimate || scenes.reduce((n, s) => n + (s.duration || s.duration_seconds || 0), 0),
+                segments: scenes.map(sc => ({
+                    id: sc.scene_id, name: sc.title,
+                    duration_seconds: sc.duration || sc.duration_seconds || 0,
+                    scenes: [sc], shotCount: sc.shots.length
+                })),
+                sceneCount: scenes.length,
+                shotCount: scenes.reduce((n, s) => n + s.shots.length, 0)
+            };
+            return {
+                whole: { entity: projectData.metadata?.title || 'Project', duration_seconds: singlePart.duration_seconds },
+                parts: [singlePart],
+                totalScenes: scenes.length,
+                totalShots: singlePart.shotCount
+            };
+        }
+
+        // Get the voiceover text for a given hierarchy level
+        function getVoiceoverForLevel(level, item) {
+            if (level === 'scene') return item.voiceover_text || '';
+            if (level === 'segment') {
+                return (item.scenes || []).map(s => s.voiceover_text || '').filter(Boolean).join('\n\n');
+            }
+            if (level === 'part') {
+                return (item.segments || []).flatMap(seg => (seg.scenes || []).map(s => s.voiceover_text || '')).filter(Boolean).join('\n\n');
+            }
+            // whole
+            return (projectData?.scenes || []).map(s => s.voiceover_text || '').filter(Boolean).join('\n\n');
+        }
+
+        // Merge multiple spec files into one projectData
+        function mergeSpecFiles(specFiles) {
+            if (specFiles.length === 0) return null;
+            if (specFiles.length === 1) return specFiles[0].data;
+
+            // Start with the first file as base
+            const base = JSON.parse(JSON.stringify(specFiles[0].data));
+            for (let i = 1; i < specFiles.length; i++) {
+                const extra = specFiles[i].data;
+
+                // Merge scenes (append, avoiding duplicates by scene_id)
+                const existingIds = new Set((base.scenes || []).map(s => s.scene_id));
+                (extra.scenes || []).forEach(sc => {
+                    if (!existingIds.has(sc.scene_id)) {
+                        base.scenes.push(sc);
+                        existingIds.add(sc.scene_id);
+                    }
+                });
+
+                // Merge gvs_structure if both have it
+                if (base.gvs_structure && extra.gvs_structure) {
+                    // Merge halves
+                    const existingHalves = new Set((base.gvs_structure.halves || []).map(h => h.id));
+                    (extra.gvs_structure.halves || []).forEach(h => {
+                        if (!existingHalves.has(h.id)) base.gvs_structure.halves.push(h);
+                    });
+                    // Merge segments
+                    const existingSegs = new Set((base.gvs_structure.segments || []).map(s => s.id));
+                    (extra.gvs_structure.segments || []).forEach(s => {
+                        if (!existingSegs.has(s.id)) base.gvs_structure.segments.push(s);
+                    });
+                }
+
+                // Merge assets
+                if (extra.assets) {
+                    if (!base.assets) base.assets = {};
+                    for (const cat of Object.keys(extra.assets)) {
+                        if (!base.assets[cat]) {
+                            base.assets[cat] = extra.assets[cat];
+                        } else if (Array.isArray(base.assets[cat]) && Array.isArray(extra.assets[cat])) {
+                            const ids = new Set(base.assets[cat].map(a => a.asset_id));
+                            extra.assets[cat].forEach(a => { if (!ids.has(a.asset_id)) base.assets[cat].push(a); });
+                        } else if (typeof base.assets[cat] === 'object' && typeof extra.assets[cat] === 'object') {
+                            for (const sub of Object.keys(extra.assets[cat])) {
+                                if (!base.assets[cat][sub]) {
+                                    base.assets[cat][sub] = extra.assets[cat][sub];
+                                } else if (Array.isArray(base.assets[cat][sub])) {
+                                    const ids = new Set(base.assets[cat][sub].map(a => a.asset_id));
+                                    (extra.assets[cat][sub] || []).forEach(a => { if (!ids.has(a.asset_id)) base.assets[cat][sub].push(a); });
+                                }
+                            }
+                        }
+                    }
+                }
+
+                // Merge audio
+                if (extra.audio) {
+                    if (!base.audio) base.audio = {};
+                    for (const key of ['music', 'sound_effects']) {
+                        if (extra.audio[key]) {
+                            if (!base.audio[key]) base.audio[key] = [];
+                            const ids = new Set(base.audio[key].map(a => a.track_id || a.sfx_id));
+                            extra.audio[key].forEach(a => { if (!ids.has(a.track_id || a.sfx_id)) base.audio[key].push(a); });
+                        }
+                    }
+                    if (extra.audio.voiceover && !base.audio.voiceover) base.audio.voiceover = extra.audio.voiceover;
+                }
+
+                // Merge workflow
+                if (extra.workflow) {
+                    if (!base.workflow) base.workflow = extra.workflow;
+                    else {
+                        ['automated_tasks', 'human_tasks'].forEach(k => {
+                            if (extra.workflow[k]) {
+                                if (!base.workflow[k]) base.workflow[k] = [];
+                                base.workflow[k].push(...extra.workflow[k]);
+                            }
+                        });
+                    }
+                }
+            }
+
+            // Update metadata totals
+            base.metadata = base.metadata || {};
+            base.metadata.duration_seconds = (base.scenes || []).reduce((n, s) => n + (s.duration_seconds || s.duration || 0), 0);
+            base.metadata.total_shots = (base.scenes || []).reduce((n, s) => n + s.shots.length, 0);
+            return base;
+        }
+
+        // Add a spec file to the project
+        async function addSpecFile(filename, data) {
+            // Avoid duplicates
+            if (loadedSpecFiles.find(f => f.filename === filename)) {
+                showToast(`File "${filename}" already loaded`, 'info');
+                return;
+            }
+            loadedSpecFiles.push({ filename, data });
+            projectData = mergeSpecFiles(loadedSpecFiles);
+            localStorage.setItem('storyboarder_loaded_files', JSON.stringify(loadedSpecFiles.map(f => f.filename)));
+            localStorage.setItem('storyboarder_project', JSON.stringify(projectData));
+            navPath = []; // Reset navigation on file change
+            render();
+            showToast(`Loaded "${filename}" (${loadedSpecFiles.length} file${loadedSpecFiles.length > 1 ? 's' : ''} total)`, 'success');
+        }
+
+        // Remove a spec file from the project
+        async function removeSpecFile(index) {
+            if (loadedSpecFiles.length <= 1) {
+                showToast('Cannot remove the only spec file. Use "New Project" to start fresh.', 'error');
+                return;
+            }
+            const removed = loadedSpecFiles.splice(index, 1);
+            projectData = mergeSpecFiles(loadedSpecFiles);
+            localStorage.setItem('storyboarder_loaded_files', JSON.stringify(loadedSpecFiles.map(f => f.filename)));
+            localStorage.setItem('storyboarder_project', JSON.stringify(projectData));
+            navPath = [];
+            render();
+            showToast(`Removed "${removed[0].filename}"`, 'info');
+        }
+
+        // AI Generation state
+        let replicateApiKey = localStorage.getItem('storyboarder_replicate_key') || '';
+        let generatingShots = new Set();
+        let generationLog = [];
+        let aiSettings = JSON.parse(localStorage.getItem('storyboarder_ai_settings') || '{}');
+
+        function getImageModel() { return aiSettings.imageModel || 'black-forest-labs/flux-schnell'; }
+        function getVideoModel() { return aiSettings.videoModel || 'minimax/video-01-live'; }
+        function getAspectRatio() { return aiSettings.aspectRatio || '16:9'; }
+        function getVideoDuration() { return parseInt(aiSettings.videoDuration) || 5; }
+        function getGenerateAudio() { return aiSettings.generateAudio === true; }
+
+        // Get all shots in flat list
+        function getAllShots() {
+            if (!projectData) return [];
+            const shots = [];
+            projectData.scenes.forEach(scene => {
+                scene.shots.forEach(shot => {
+                    shots.push({ shot, scene });
+                });
+            });
+            return shots;
+        }
+
+        // Get the effective prompt for a shot (custom > spec ai_prompt > visual_description)
+        function getEffectivePrompt(shot) {
+            if (customPrompts[shot.shot_id]) return customPrompts[shot.shot_id];
+            const aiPrompts = getAIPrompts(shot);
+            if (aiPrompts.length > 0) return aiPrompts[0].prompt;
+            return shot.visual_description || '';
+        }
+
+        function saveApiKey(key) {
+            replicateApiKey = key.trim();
+            localStorage.setItem('storyboarder_replicate_key', replicateApiKey);
+            updateApiStatus();
+        }
+
+        function saveSettings() {
+            aiSettings.imageModel = document.getElementById('imageModelSelect')?.value || 'black-forest-labs/flux-schnell';
+            aiSettings.videoModel = document.getElementById('videoModelSelect')?.value || 'minimax/video-01-live';
+            aiSettings.aspectRatio = document.getElementById('aspectRatioSelect')?.value || '16:9';
+            aiSettings.videoDuration = document.getElementById('videoDurationSelect')?.value || '5';
+            aiSettings.generateAudio = document.getElementById('generateAudioCheck')?.checked || false;
+            localStorage.setItem('storyboarder_ai_settings', JSON.stringify(aiSettings));
+        }
+
+        function updateApiStatus() {
+            const el = document.getElementById('apiStatus');
+            if (!el) return;
+            if (replicateApiKey) {
+                el.className = 'api-status connected';
+                el.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg> API key configured';
+            } else {
+                el.className = 'api-status disconnected';
+                el.innerHTML = 'No API key configured';
+            }
+        }
+
+        function openSettings() {
+            const modal = document.getElementById('settingsModal');
+            modal.classList.add('active');
+            const keyInput = document.getElementById('replicateKeyInput');
+            if (keyInput && replicateApiKey) keyInput.value = replicateApiKey;
+            const imgModel = document.getElementById('imageModelSelect');
+            if (imgModel) imgModel.value = getImageModel();
+            const vidModel = document.getElementById('videoModelSelect');
+            if (vidModel) vidModel.value = getVideoModel();
+            const arSelect = document.getElementById('aspectRatioSelect');
+            if (arSelect) arSelect.value = getAspectRatio();
+            const durSelect = document.getElementById('videoDurationSelect');
+            if (durSelect) durSelect.value = String(getVideoDuration());
+            const audioCheck = document.getElementById('generateAudioCheck');
+            if (audioCheck) audioCheck.checked = getGenerateAudio();
+            updateApiStatus();
+        }
+
+        function closeSettings() {
+            document.getElementById('settingsModal').classList.remove('active');
+        }
+
+        // ======== REPLICATE API ========
+        const PROXY_BASE = 'http://localhost:9876';
+
+        async function replicateCreatePrediction(model, input) {
+            const url = PROXY_BASE + '/v1/models/' + model + '/predictions';
+            let response;
+            try {
+                response = await fetch(url, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': 'Bearer ' + replicateApiKey,
+                        'Content-Type': 'application/json',
+                        'Prefer': 'wait'
+                    },
+                    body: JSON.stringify({ input })
+                });
+            } catch (err) {
+                throw new Error('Cannot reach proxy at localhost:9876. Run "node proxy.mjs" first.');
+            }
+            if (!response.ok) {
+                const err = await response.json().catch(() => ({}));
+                throw new Error(err.detail || `Replicate API error: ${response.status}`);
+            }
+            return await response.json();
+        }
+
+        async function replicatePollPrediction(predictionUrl) {
+            const proxiedUrl = predictionUrl.replace('https://api.replicate.com', PROXY_BASE);
+            while (true) {
+                const response = await fetch(proxiedUrl, {
+                    headers: { 'Authorization': 'Bearer ' + replicateApiKey }
+                });
+                const prediction = await response.json();
+                if (prediction.status === 'succeeded') return prediction;
+                if (prediction.status === 'failed' || prediction.status === 'canceled') {
+                    throw new Error(prediction.error || 'Generation failed');
+                }
+                await new Promise(r => setTimeout(r, 2000));
+            }
+        }
+
+        function addLogEntry(message, type = 'info') {
+            generationLog.push({ message, type, time: new Date().toLocaleTimeString() });
+            const logEl = document.getElementById('genLog');
+            if (logEl) {
+                logEl.classList.add('active');
+                logEl.innerHTML = generationLog.map(e =>
+                    `<div class="gen-log-entry ${e.type}">[${e.time}] ${e.message}</div>`
+                ).join('');
+                logEl.scrollTop = logEl.scrollHeight;
+            }
+        }
+
+        // ======== GENERATION: IMAGE ========
+        async function generateImageRaw(prompt) {
+            const model = getImageModel();
+            let input;
+            if (model === 'google/nano-banana') {
+                input = { prompt, aspect_ratio: getAspectRatio(), output_format: 'png' };
+            } else {
+                input = { prompt, aspect_ratio: getAspectRatio(), num_outputs: 1, output_format: 'png' };
+            }
+            const prediction = await replicateCreatePrediction(model, input);
+            let output;
+            if (prediction.status === 'succeeded') {
+                output = prediction.output;
+            } else if (prediction.urls?.get) {
+                const finalPrediction = await replicatePollPrediction(prediction.urls.get);
+                output = finalPrediction.output;
+            } else {
+                throw new Error('Unexpected prediction response');
+            }
+            const imageUrl = Array.isArray(output) ? output[0] : output;
+            if (!imageUrl) throw new Error('No output returned');
+
+            const imgResponse = await fetch(imageUrl);
+            const blob = await imgResponse.blob();
+            const dataUrl = await blobToDataUrl(blob);
+            return { url: dataUrl, type: 'image', model, prompt, timestamp: Date.now() };
+        }
+
+        // ======== GENERATION: VIDEO (image-first) ========
+        // Upload a base64 data URL image to Replicate's file API, returns an HTTP URL
+        async function uploadImageToReplicate(dataUrl) {
+            // Convert data URL to blob
+            const response = await fetch(dataUrl);
+            const blob = await response.blob();
+
+            // Upload to Replicate files API via our proxy
+            const formData = new FormData();
+            formData.append('content', blob, 'image.png');
+
+            let uploadRes;
+            try {
+                uploadRes = await fetch(PROXY_BASE + '/v1/files', {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': 'Bearer ' + replicateApiKey,
+                    },
+                    body: formData
+                });
+            } catch (err) {
+                throw new Error('Cannot reach proxy for file upload. Is proxy.mjs running?');
+            }
+            if (!uploadRes.ok) {
+                const errData = await uploadRes.json().catch(() => ({}));
+                throw new Error(errData.detail || `File upload failed: ${uploadRes.status}`);
+            }
+            const fileData = await uploadRes.json();
+            // The API returns { urls: { get: "https://..." } }
+            const fileUrl = fileData.urls?.get;
+            if (!fileUrl) throw new Error('File upload returned no URL');
+            addLogEntry('Image uploaded to Replicate for video reference', 'info');
+            return fileUrl;
+        }
+
+        async function generateVideoFromImage(imageDataUrl, prompt) {
+            const model = getVideoModel();
+
+            // Wan 2.1 is text-to-video only, no image input
+            if (model === 'wavespeedai/wan-2.1-t2v-480p') {
+                throw new Error('Wan 2.1 is text-to-video only and does not support image input. Switch to Kling v2.6 or Minimax in AI Settings.');
+            }
+
+            // Upload the image to Replicate to get an HTTP URL (models don't accept data URLs)
+            addLogEntry('Uploading reference image to Replicate...', 'info');
+            const imageHttpUrl = await uploadImageToReplicate(imageDataUrl);
+
+            let input;
+            if (model === 'kwaivgi/kling-v2.6') {
+                input = {
+                    prompt,
+                    start_image: imageHttpUrl,
+                    duration: getVideoDuration(),
+                    aspect_ratio: getAspectRatio(),
+                    generate_audio: getGenerateAudio()
+                };
+            } else if (model === 'minimax/video-01-live') {
+                input = {
+                    prompt,
+                    first_frame_image: imageHttpUrl
+                };
+            } else {
+                // Generic fallback
+                input = { prompt, start_image: imageHttpUrl };
+            }
+
+            const prediction = await replicateCreatePrediction(model, input);
+            let output;
+            if (prediction.status === 'succeeded') {
+                output = prediction.output;
+            } else if (prediction.urls?.get) {
+                addLogEntry('Video generating, polling...', 'info');
+                const finalPrediction = await replicatePollPrediction(prediction.urls.get);
+                output = finalPrediction.output;
+            } else {
+                throw new Error('Unexpected prediction response');
+            }
+            const videoUrl = Array.isArray(output) ? output[0] : output;
+            if (!videoUrl) throw new Error('No output returned');
+            return { url: videoUrl, type: 'video', model, prompt, timestamp: Date.now() };
+        }
+
+        // ======== GENERATE FOR SHOT (image always first) ========
+        async function generateForShot(shotId, customPrompt, count = 1) {
+            if (!replicateApiKey) { openSettings(); return; }
+            const result = findShot(shotId);
+            if (!result) return;
+
+            const prompt = customPrompt || getEffectivePrompt(result.shot);
+            if (!prompt) { showToast(`${shotId}: No prompt available`, 'error'); return; }
+
+            // Save custom prompt if provided
+            if (customPrompt) {
+                customPrompts[shotId] = customPrompt;
+                saveData();
+            }
+
+            generatingShots.add(shotId);
+            render();
+
+            try {
+                addLogEntry(`${shotId}: Generating ${count} image(s) with ${getImageModel()}...`, 'info');
+                showToast(`${shotId}: Generating ${count} image(s)...`, 'info');
+
+                if (!shotVariants[shotId]) shotVariants[shotId] = [];
+
+                for (let i = 0; i < count; i++) {
+                    const variant = await generateImageRaw(prompt);
+                    variant.filename = `${shotId}_variant_${shotVariants[shotId].length + 1}.png`;
+                    shotVariants[shotId].push(variant);
+                    await saveVariants(shotId);
+
+                    // Auto-select the first variant as the active asset if none selected
+                    if (!uploadedAssets[shotId]) {
+                        uploadedAssets[shotId] = {
+                            url: variant.url, type: 'image',
+                            filename: variant.filename, source: 'replicate',
+                            model: variant.model, prompt: variant.prompt
+                        };
+                        await saveAsset(shotId);
+                    }
+
+                    addLogEntry(`${shotId}: Image ${i + 1}/${count} generated`, 'success');
+                    render(); // Update UI after each variant
+                }
+
+                showToast(`${shotId}: ${count} image(s) generated!`, 'success');
+            } catch (err) {
+                addLogEntry(`${shotId}: ${err.message}`, 'error');
+                showToast(`${shotId}: ${err.message}`, 'error');
+            } finally {
+                generatingShots.delete(shotId);
+                render();
+            }
+        }
+
+        // Generate video from the current image of a shot
+        async function generateVideoForShot(shotId) {
+            if (!replicateApiKey) { openSettings(); return; }
+            const asset = uploadedAssets[shotId];
+            if (!asset || asset.type !== 'image') {
+                showToast(`${shotId}: Generate an image first before creating video`, 'error');
+                return;
+            }
+
+            const prompt = getEffectivePrompt(findShot(shotId)?.shot || {});
+            generatingShots.add(shotId);
+            render();
+
+            try {
+                addLogEntry(`${shotId}: Creating video from image with ${getVideoModel()}...`, 'info');
+                showToast(`${shotId}: Creating video from image...`, 'info');
+
+                const videoResult = await generateVideoFromImage(asset.url, prompt);
+                uploadedAssets[shotId] = {
+                    url: videoResult.url, type: 'video',
+                    filename: `${shotId}_ai_video.mp4`, source: 'replicate',
+                    model: videoResult.model, prompt: videoResult.prompt,
+                    sourceImage: asset.url  // Keep reference to source image
+                };
+                await saveAsset(shotId);
+                addLogEntry(`${shotId}: Video generated successfully`, 'success');
+                showToast(`${shotId}: Video generated!`, 'success');
+            } catch (err) {
+                addLogEntry(`${shotId}: ${err.message}`, 'error');
+                showToast(`${shotId}: ${err.message}`, 'error');
+            } finally {
+                generatingShots.delete(shotId);
+                render();
+            }
+        }
+
+        // Select a variant as the active asset
+        async function selectVariant(shotId, variantIndex) {
+            const variants = shotVariants[shotId];
+            if (!variants || !variants[variantIndex]) return;
+            const v = variants[variantIndex];
+            uploadedAssets[shotId] = {
+                url: v.url, type: v.type || 'image',
+                filename: v.filename || `${shotId}_selected.png`,
+                source: 'replicate', model: v.model, prompt: v.prompt
+            };
+            await saveAsset(shotId);
+            render();
+        }
+
+        function blobToDataUrl(blob) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => resolve(reader.result);
+                reader.onerror = reject;
+                reader.readAsDataURL(blob);
+            });
+        }
+
+        let batchGenerating = false;
+        let batchAbort = false;
+
+        async function generateAllAI() {
+            if (!replicateApiKey) { openSettings(); return; }
+            if (!projectData) return;
+            if (batchGenerating) {
+                batchAbort = true;
+                showToast('Stopping batch generation after current shot...', 'info');
+                return;
+            }
+
+            // Only generate for shots that have AI prompts from the spec (not custom prompts)
+            const pending = [];
+            projectData.scenes.forEach(scene => {
+                scene.shots.forEach(shot => {
+                    if (!uploadedAssets[shot.shot_id]) {
+                        const aiPrompts = getAIPrompts(shot);
+                        if (aiPrompts.length > 0) {
+                            pending.push(shot);
+                        }
+                    }
+                });
+            });
+
+            if (pending.length === 0) { showToast('All AI-tagged shots already have assets', 'info'); return; }
+
+            batchGenerating = true;
+            batchAbort = false;
+            render();
+
+            addLogEntry(`Starting batch: ${pending.length} AI-tagged shots to generate`, 'info');
+            showToast(`Generating ${pending.length} AI shots sequentially...`, 'info');
+
+            let completed = 0;
+            for (const shot of pending) {
+                if (batchAbort) {
+                    addLogEntry(`Batch stopped by user after ${completed}/${pending.length}`, 'info');
+                    showToast(`Batch stopped. ${completed} of ${pending.length} generated.`, 'info');
+                    break;
+                }
+                await generateForShot(shot.shot_id);
+                completed++;
+                // 3 second delay between requests to avoid rate limiting
+                if (completed < pending.length && !batchAbort) {
+                    addLogEntry(`Waiting 3s before next request (${completed}/${pending.length})...`, 'info');
+                    await new Promise(r => setTimeout(r, 3000));
+                }
+            }
+
+            batchGenerating = false;
+            batchAbort = false;
+            render();
+            if (completed === pending.length) {
+                addLogEntry(`Batch complete: all ${pending.length} shots processed`, 'success');
+                showToast(`Batch complete! ${pending.length} images generated.`, 'success');
+            }
+        }
+
+        function countAIShots() {
+            if (!projectData) return { total: 0, pending: 0 };
+            let total = 0, pending = 0;
+            getAllShots().forEach(({ shot }) => {
+                if (getEffectivePrompt(shot)) {
+                    total++;
+                    if (!uploadedAssets[shot.shot_id]) pending++;
+                }
+            });
+            return { total, pending };
+        }
+
+        // ======== DOWNLOAD HELPERS ========
+        async function downloadAsset(shotId) {
+            const asset = uploadedAssets[shotId];
+            if (!asset) return;
+            const filename = asset.filename || `${shotId}_asset${asset.type === 'video' ? '.mp4' : '.png'}`;
+
+            try {
+                let blob;
+                if (asset.url.startsWith('data:')) {
+                    // Data URL: convert to blob
+                    const resp = await fetch(asset.url);
+                    blob = await resp.blob();
+                } else {
+                    // HTTP URL (video from Replicate): fetch through proxy or direct
+                    const resp = await fetch(asset.url);
+                    blob = await resp.blob();
+                }
+                const blobUrl = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = blobUrl;
+                a.download = filename;
+                a.style.display = 'none';
+                document.body.appendChild(a);
+                a.click();
+                // Cleanup after small delay
+                setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(blobUrl); }, 200);
+            } catch (err) {
+                // Fallback: open in new tab for manual save
+                console.error('Download error:', err);
+                showToast(`Download failed for ${shotId}: ${err.message}`, 'error');
+            }
+        }
+
+        async function downloadAllAssets() {
+            const shotIds = Object.keys(uploadedAssets);
+            if (shotIds.length === 0) { showToast('No assets to download', 'info'); return; }
+            showToast(`Downloading ${shotIds.length} assets (one at a time)...`, 'info');
+            for (const id of shotIds) {
+                await downloadAsset(id);
+                await new Promise(r => setTimeout(r, 500)); // stagger downloads
+            }
+            showToast(`All ${shotIds.length} assets downloaded!`, 'success');
+        }
+
+        // ======== PERSISTENCE (IndexedDB for big data, localStorage for small metadata) ========
+        const DB_NAME = 'storyboarder_db';
+        const DB_VERSION = 1;
+        let db = null;
+
+        function openDB() {
+            return new Promise((resolve, reject) => {
+                const request = indexedDB.open(DB_NAME, DB_VERSION);
+                request.onupgradeneeded = (e) => {
+                    const database = e.target.result;
+                    if (!database.objectStoreNames.contains('assets')) database.createObjectStore('assets');
+                    if (!database.objectStoreNames.contains('variants')) database.createObjectStore('variants');
+                };
+                request.onsuccess = (e) => { db = e.target.result; resolve(db); };
+                request.onerror = (e) => { console.error('IndexedDB error:', e); reject(e); };
+            });
+        }
+
+        function idbPut(storeName, key, value) {
+            return new Promise((resolve, reject) => {
+                if (!db) { resolve(); return; }
+                const tx = db.transaction(storeName, 'readwrite');
+                tx.objectStore(storeName).put(value, key);
+                tx.oncomplete = () => resolve();
+                tx.onerror = (e) => { console.error('IDB put error:', e); reject(e); };
+            });
+        }
+
+        function idbGet(storeName, key) {
+            return new Promise((resolve, reject) => {
+                if (!db) { resolve(null); return; }
+                const tx = db.transaction(storeName, 'readonly');
+                const req = tx.objectStore(storeName).get(key);
+                req.onsuccess = () => resolve(req.result || null);
+                req.onerror = (e) => reject(e);
+            });
+        }
+
+        function idbGetAll(storeName) {
+            return new Promise((resolve, reject) => {
+                if (!db) { resolve({}); return; }
+                const tx = db.transaction(storeName, 'readonly');
+                const store = tx.objectStore(storeName);
+                const result = {};
+                const cursorReq = store.openCursor();
+                cursorReq.onsuccess = (e) => {
+                    const cursor = e.target.result;
+                    if (cursor) {
+                        result[cursor.key] = cursor.value;
+                        cursor.continue();
+                    } else {
+                        resolve(result);
+                    }
+                };
+                cursorReq.onerror = (e) => reject(e);
+            });
+        }
+
+        function idbDelete(storeName, key) {
+            return new Promise((resolve, reject) => {
+                if (!db) { resolve(); return; }
+                const tx = db.transaction(storeName, 'readwrite');
+                tx.objectStore(storeName).delete(key);
+                tx.oncomplete = () => resolve();
+                tx.onerror = (e) => reject(e);
+            });
+        }
+
+        function idbClear(storeName) {
+            return new Promise((resolve, reject) => {
+                if (!db) { resolve(); return; }
+                const tx = db.transaction(storeName, 'readwrite');
+                tx.objectStore(storeName).clear();
+                tx.oncomplete = () => resolve();
+                tx.onerror = (e) => reject(e);
+            });
+        }
+
+        // Save a single asset to IndexedDB
+        async function saveAsset(shotId) {
+            if (uploadedAssets[shotId]) {
+                await idbPut('assets', shotId, uploadedAssets[shotId]);
+            }
+        }
+
+        // Save variants for a shot to IndexedDB
+        async function saveVariants(shotId) {
+            if (shotVariants[shotId]) {
+                await idbPut('variants', shotId, shotVariants[shotId]);
+            }
+        }
+
+        // Load all data from IndexedDB + localStorage
+        async function loadSavedData() {
+            try {
+                await openDB();
+                // Load big binary data from IndexedDB
+                uploadedAssets = await idbGetAll('assets');
+                shotVariants = await idbGetAll('variants');
+                const assetCount = Object.keys(uploadedAssets).length;
+                const variantCount = Object.keys(shotVariants).length;
+                console.log(`[Storyboarder] Loaded from IndexedDB: ${assetCount} assets, ${variantCount} variant sets`);
+                if (assetCount > 0) {
+                    console.log('[Storyboarder] Asset IDs:', Object.keys(uploadedAssets).join(', '));
+                }
+            } catch (e) {
+                console.error('[Storyboarder] Failed to load from IndexedDB:', e);
+                // If IndexedDB fails entirely, show a warning
+                setTimeout(() => showToast('Warning: Could not load saved assets from IndexedDB. Use http://localhost:9876 instead of file://', 'error'), 1000);
+            }
+            // Load small text data from localStorage
+            const notes = localStorage.getItem('storyboarder_notes');
+            if (notes) shotNotes = JSON.parse(notes);
+            const prompts = localStorage.getItem('storyboarder_custom_prompts');
+            if (prompts) customPrompts = JSON.parse(prompts);
+        }
+
+        // Save small metadata to localStorage (notes, prompts only — no binary!)
+        function saveData() {
+            try {
+                localStorage.setItem('storyboarder_notes', JSON.stringify(shotNotes));
+                localStorage.setItem('storyboarder_custom_prompts', JSON.stringify(customPrompts));
+            } catch (e) {
+                console.error('localStorage save error:', e);
+            }
+        }
+
+        // Migrate: if old localStorage assets exist, move them to IndexedDB
+        async function migrateFromLocalStorage() {
+            const oldAssets = localStorage.getItem('storyboarder_assets');
+            if (oldAssets) {
+                try {
+                    const parsed = JSON.parse(oldAssets);
+                    for (const [key, val] of Object.entries(parsed)) {
+                        if (!uploadedAssets[key]) {
+                            uploadedAssets[key] = val;
+                            await idbPut('assets', key, val);
+                        }
+                    }
+                    localStorage.removeItem('storyboarder_assets');
+                    console.log('Migrated assets from localStorage to IndexedDB');
+                } catch (e) { console.error('Migration error:', e); }
+            }
+            const oldVariants = localStorage.getItem('storyboarder_variants');
+            if (oldVariants) {
+                try {
+                    const parsed = JSON.parse(oldVariants);
+                    for (const [key, val] of Object.entries(parsed)) {
+                        if (!shotVariants[key]) {
+                            shotVariants[key] = val;
+                            await idbPut('variants', key, val);
+                        }
+                    }
+                    localStorage.removeItem('storyboarder_variants');
+                    console.log('Migrated variants from localStorage to IndexedDB');
+                } catch (e) { console.error('Migration error:', e); }
+            }
+        }
+
+        // ======== CALCULATIONS ========
+        function calculateProgress() {
+            if (!projectData) return { total: 0, completed: 0, percent: 0 };
+            let total = 0, completed = 0;
+            projectData.scenes.forEach(scene => {
+                scene.shots.forEach(shot => {
+                    total++;
+                    if (uploadedAssets[shot.shot_id]) completed++;
+                });
+            });
+            return { total, completed, percent: total > 0 ? Math.round((completed / total) * 100) : 0 };
+        }
+
+        function calculateSceneProgress(scene) {
+            let total = scene.shots.length;
+            let completed = scene.shots.filter(shot => uploadedAssets[shot.shot_id]).length;
+            return { total, completed, percent: total > 0 ? Math.round((completed / total) * 100) : 0 };
+        }
+
+        function formatDuration(seconds) {
+            const mins = Math.floor(seconds / 60);
+            const secs = seconds % 60;
+            return mins > 0 ? `${mins}m ${secs}s` : `${secs}s`;
+        }
+
+        // Helper: flatten a category from projectData.assets (handles both flat arrays and nested objects like {stock:[...], ai_generated:[...]})
+        function flattenAssetCategory(category) {
+            const cat = projectData.assets[category];
+            if (!cat) return [];
+            if (Array.isArray(cat)) return cat; // old format: direct array
+            // new format: object with sub-arrays e.g. { stock: [...], ai_generated: [...], high_complexity: [...] }
+            const items = [];
+            Object.values(cat).forEach(sub => {
+                if (Array.isArray(sub)) items.push(...sub);
+            });
+            return items;
+        }
+
+        // Helper: get all asset reference IDs from a shot (handles both old asset_references and new assets.hero/support)
+        function getShotAssetRefs(shot) {
+            // Old format: shot.asset_references = ["footage_1", "image_1"]
+            if (shot.asset_references && shot.asset_references.length > 0) return shot.asset_references;
+            // New format: shot.assets = { hero: "3d_earth_hero", support: ["star_field_bg", "atmosphere_glow"] }
+            if (shot.assets && typeof shot.assets === 'object' && !Array.isArray(shot.assets)) {
+                const refs = [];
+                if (shot.assets.hero) refs.push(shot.assets.hero);
+                if (Array.isArray(shot.assets.support)) refs.push(...shot.assets.support);
+                return refs;
+            }
+            return [];
+        }
+
+        // GVS category badge HTML
+        function gvsBadge(scene) {
+            const cat = scene.gvs_category;
+            if (!cat) return '';
+            const name = (cat.name || '').toLowerCase();
+            let cls = name;
+            if (name === '3d') cls = 'three-d';
+            return `<span class="gvs-badge ${cls}">${cat.color_code || ''} ${cat.name || ''}</span>`;
+        }
+
+        // Calculate progress for a list of scenes
+        function calculateScenesProgress(scenes) {
+            let total = 0, completed = 0;
+            scenes.forEach(sc => sc.shots.forEach(shot => { total++; if (uploadedAssets[shot.shot_id]) completed++; }));
+            return { total, completed, percent: total > 0 ? Math.round((completed / total) * 100) : 0 };
+        }
+
+        function getAssetInfo(shot) {
+            if (!projectData || !projectData.assets) return [];
+            const refs = getShotAssetRefs(shot);
+            const assets = [];
+            ['footage', 'images', '3d', 'motion_graphics'].forEach(category => {
+                flattenAssetCategory(category).forEach(asset => {
+                    if (refs.includes(asset.asset_id)) assets.push(asset);
+                });
+            });
+            return assets;
+        }
+
+        function getAIPrompts(shot) {
+            const assets = getAssetInfo(shot);
+            return assets.filter(a => a.ai_prompt || a.generation_prompt).map(a => ({
+                id: a.asset_id, prompt: a.ai_prompt || a.generation_prompt, type: a.type
+            }));
+        }
+
+        // ======== RENDER ========
+        function render() {
+            const app = document.getElementById('app');
+
+            if (!projectData) {
+                app.innerHTML = `
+                    <div class="empty-state">
+                        <div class="drop-zone-full">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                <polyline points="17 8 12 3 7 8"/>
+                                <line x1="12" y1="3" x2="12" y2="15"/>
+                            </svg>
+                            <h2>Drop Your Project File Here</h2>
+                            <p>Drag and drop your production_spec.json file to get started</p>
+                            <button class="btn btn-primary" onclick="document.getElementById('importInput').click()">
+                                Or Click to Browse
+                            </button>
+                        </div>
+                        <input type="file" id="importInput" class="hidden-input" accept=".json" onchange="importProject(event)">
+                    </div>
+                `;
+                return;
+            }
+
+            const progress = calculateProgress();
+
+            app.innerHTML = `
+                <header class="header">
+                    <div class="header-content">
+                        <div class="project-title">
+                            <h1>${projectData.metadata.title}</h1>
+                            <span class="badge">${projectData.analysis?.gold_mine_rating?.toUpperCase() || 'PROJECT'}</span>
+                        </div>
+                        <div class="project-meta">
+                            <div class="meta-item">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                                ${projectData.metadata.duration_timecode || projectData.metadata.duration_formatted || formatDuration(projectData.metadata.duration_estimate || projectData.metadata.duration_seconds || 0)}
+                            </div>
+                            <div class="meta-item">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="2"/><path d="M7 2v20M17 2v20M2 12h20M2 7h5M2 17h5M17 17h5M17 7h5"/></svg>
+                                ${projectData.scenes.length} Scenes / ${progress.total} Shots
+                            </div>
+                            <div class="meta-item">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+                                ${projectData.metadata.fps || 24}fps / ${projectData.metadata.aspect_ratio || '16:9'}
+                            </div>
+                            ${loadedSpecFiles.length > 1 ? `<div class="meta-item" style="color: var(--ai-purple);">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                                ${loadedSpecFiles.length} files
+                            </div>` : ''}
+                        </div>
+                        <div class="header-actions">
+                            <button class="btn btn-secondary" onclick="openSettings()" style="border-color: var(--ai-purple); color: var(--ai-purple);">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: middle; margin-right: 4px;"><path d="M12 2a10 10 0 1 0 10 10H12V2z"/></svg>
+                                AI Settings
+                            </button>
+                            <button class="btn btn-secondary" onclick="downloadAllAssets()" title="Download all generated assets">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: middle; margin-right: 4px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                                Download All
+                            </button>
+                            <button class="btn btn-secondary" onclick="exportProject()">Export</button>
+                            <button class="btn btn-secondary" onclick="resetProject()">New Project</button>
+                            <button class="btn btn-secondary" onclick="document.getElementById('addSpecInput').click()" title="Add another spec file to this project">+ Add Spec</button>
+                            <button class="btn btn-primary" onclick="document.getElementById('importInput').click()">Import JSON</button>
+                            <input type="file" id="addSpecInput" class="hidden-input" accept=".json" onchange="handleAddSpec(event)">
+                        </div>
+                    </div>
+                </header>
+
+                <div class="progress-section">
+                    <div class="progress-container">
+                        <div class="progress-header">
+                            <span>Asset Collection Progress</span>
+                            <span>${progress.completed} / ${progress.total} shots (${progress.percent}%)</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: ${progress.percent}%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="view-tabs">
+                    <div class="tabs-container">
+                        <button class="tab ${currentView === 'storyboard' ? 'active' : ''}" onclick="switchView('storyboard')">Board</button>
+                        <button class="tab ${currentView === 'timeline' ? 'active' : ''}" onclick="switchView('timeline')">Timeline</button>
+                        <button class="tab ${currentView === 'list' ? 'active' : ''}" onclick="switchView('list')">List</button>
+                        <button class="tab ${currentView === 'focus' ? 'active' : ''}" onclick="switchView('focus')">Focus</button>
+                        <button class="tab ${currentView === 'assets' ? 'active' : ''}" onclick="switchView('assets')">Script & Assets</button>
+                        ${projectData.audio ? `<button class="tab ${currentView === 'audio' ? 'active' : ''}" onclick="switchView('audio')">Audio</button>` : ''}
+                        ${projectData.workflow ? `<button class="tab ${currentView === 'workflow' ? 'active' : ''}" onclick="switchView('workflow')">Workflow</button>` : ''}
+                    </div>
+                </div>
+
+                <main class="main-content">
+                    ${currentView === 'storyboard' ? renderBreadcrumb() + renderFileManager() + renderStoryboardView() : ''}
+                    ${currentView === 'timeline' ? renderTimelineView() : ''}
+                    ${currentView === 'list' ? renderListView() : ''}
+                    ${currentView === 'focus' ? renderFocusView() : ''}
+                    ${currentView === 'assets' ? renderAssetsView() : ''}
+                    ${currentView === 'audio' ? renderAudioPanel() : ''}
+                    ${currentView === 'workflow' ? renderWorkflowPanel() : ''}
+                </main>
+
+                <input type="file" id="importInput" class="hidden-input" accept=".json" onchange="importProject(event)">
+            `;
+        }
+
+        // ======== BREADCRUMB ========
+        function renderBreadcrumb() {
+            const hierarchy = buildHierarchy();
+            if (!hierarchy) return '';
+            let items = [`<span class="breadcrumb-item ${navPath.length === 0 ? 'current' : ''}" onclick="navPath=[]; render();">${hierarchy.whole?.entity || projectData.metadata?.title || 'Project'}</span>`];
+
+            for (let i = 0; i < navPath.length; i++) {
+                const [type, id] = navPath[i].split(':');
+                const isCurrent = i === navPath.length - 1;
+                let label = id;
+                if (type === 'part') {
+                    const part = hierarchy.parts[parseInt(id)];
+                    label = part?.name || `Part ${parseInt(id) + 1}`;
+                } else if (type === 'segment') {
+                    for (const part of hierarchy.parts) {
+                        const seg = part.segments.find(s => s.id === id);
+                        if (seg) { label = seg.name; break; }
+                    }
+                } else if (type === 'scene') {
+                    const scene = projectData.scenes.find(s => s.scene_id === id);
+                    label = scene?.title || id;
+                }
+                items.push(`<span class="breadcrumb-sep">&rsaquo;</span>`);
+                items.push(`<span class="breadcrumb-item ${isCurrent ? 'current' : ''}" onclick="navPath=navPath.slice(0,${i + (isCurrent ? 1 : 0)}); ${isCurrent ? '' : 'render();'}">${label}</span>`);
+            }
+            return `<div class="breadcrumb-bar">${items.join('')}</div>`;
+        }
+
+        // ======== FILE MANAGER ========
+        function renderFileManager() {
+            if (loadedSpecFiles.length <= 1) return '';
+            return `
+                <div class="file-manager">
+                    <div class="file-manager-header">
+                        <h3>Loaded Spec Files (${loadedSpecFiles.length})</h3>
+                    </div>
+                    ${loadedSpecFiles.map((f, i) => `
+                        <div class="file-item">
+                            <span class="file-item-name">${f.filename}</span>
+                            <button class="file-item-remove" onclick="removeSpecFile(${i})">Remove</button>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        // ======== STORYBOARD VIEW (hierarchy-aware) ========
+        function renderStoryboardView() {
+            const hierarchy = buildHierarchy();
+            if (!hierarchy) return '';
+            const aiStats = countAIShots();
+            let html = '';
+
+            // Generate All bar (always shown at top when in shot-level views)
+            if (aiStats.total > 0) {
+                html += `
+                    <div class="generate-all-bar">
+                        <div class="generate-all-info">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 1 0 10 10H12V2z"/></svg>
+                            <span><strong>${aiStats.pending}</strong> of ${aiStats.total} AI shots pending generation</span>
+                        </div>
+                        <div style="display: flex; gap: 10px; align-items: center;">
+                            ${!replicateApiKey ? '<span style="font-size: 0.8rem; color: var(--warning);">Configure API key first</span>' : ''}
+                            <button class="generate-all-btn" onclick="generateAllAI()" ${aiStats.pending === 0 && !batchGenerating ? 'disabled' : ''} style="${batchGenerating ? 'background: var(--accent);' : ''}">
+                                ${batchGenerating ? 'Stop Batch' : (aiStats.pending === 0 ? 'All Generated' : `Generate All (${aiStats.pending})`)}
+                            </button>
+                        </div>
+                    </div>
+                    <div class="gen-log ${generationLog.length > 0 ? 'active' : ''}" id="genLog">
+                        ${generationLog.map(e => `<div class="gen-log-entry ${e.type}">[${e.time}] ${e.message}</div>`).join('')}
+                    </div>
+                `;
+            }
+
+            // Determine current navigation level
+            if (navPath.length === 0) {
+                // TOP LEVEL: Show parts
+                if (hierarchy.parts.length === 1 && !projectData.gvs_structure) {
+                    // Old format or simple project: skip parts, show segments (which are scenes in old format)
+                    html += renderSegmentsList(hierarchy.parts[0].segments, hierarchy.parts[0]);
+                } else {
+                    // GVS format: show parts overview
+                    html += renderProjectOverview(hierarchy);
+                }
+            } else {
+                const [firstType, firstId] = navPath[0].split(':');
+                if (navPath.length === 1 && firstType === 'part') {
+                    // PART LEVEL: Show segments in this part
+                    const part = hierarchy.parts[parseInt(firstId)];
+                    if (part) {
+                        html += renderVoiceoverBlock(getVoiceoverForLevel('part', part), 'Part Voiceover');
+                        html += renderSegmentsList(part.segments, part);
+                    }
+                } else if (navPath.length >= 2) {
+                    const [secType, secId] = navPath[1].split(':');
+                    if (secType === 'segment') {
+                        // Find the segment
+                        let segment = null;
+                        for (const part of hierarchy.parts) {
+                            segment = part.segments.find(s => s.id === secId);
+                            if (segment) break;
+                        }
+                        if (segment) {
+                            if (navPath.length === 2) {
+                                // SEGMENT LEVEL: Show scenes in this segment
+                                html += renderVoiceoverBlock(getVoiceoverForLevel('segment', segment), 'Segment Voiceover');
+                                html += renderScenesList(segment.scenes);
+                            } else if (navPath.length === 3) {
+                                const [thirdType, thirdId] = navPath[2].split(':');
+                                if (thirdType === 'scene') {
+                                    // SCENE LEVEL: Show shots
+                                    const scene = segment.scenes.find(s => s.scene_id === thirdId);
+                                    if (scene) html += renderSceneShotsView(scene);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            return html;
+        }
+
+        // Render voiceover block for any level
+        function renderVoiceoverBlock(text, label) {
+            if (!text) return '';
+            const lines = text.split('\n\n');
+            const preview = lines[0].substring(0, 300);
+            const hasMore = text.length > 300;
+            return `
+                <div style="padding:12px 20px; background:#0a0a1a; border-radius:10px; margin-bottom:20px; border-left:3px solid var(--accent);">
+                    <div style="font-size:0.7rem; text-transform:uppercase; letter-spacing:0.5px; color:var(--accent); margin-bottom:8px; display:flex; align-items:center; gap:5px;">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>
+                        ${label}
+                    </div>
+                    <p style="font-size:0.85rem; line-height:1.7; color:var(--text-secondary);">${preview}${hasMore ? '...' : ''}</p>
+                    ${hasMore ? `<details style="margin-top:8px;"><summary style="cursor:pointer;font-size:0.8rem;color:var(--accent);">Read full script</summary><p style="font-size:0.85rem;line-height:1.7;color:var(--text-secondary);margin-top:8px;white-space:pre-line;">${text}</p></details>` : ''}
+                </div>
+            `;
+        }
+
+        // PROJECT OVERVIEW: Show parts as cards
+        function renderProjectOverview(hierarchy) {
+            let html = '';
+            // Thesis & Emotional Arc
+            if (hierarchy.whole?.thesis) {
+                html += `<div style="background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:16px 20px;margin-bottom:20px;">
+                    <div style="font-size:0.8rem;color:var(--ai-purple);font-weight:600;margin-bottom:6px;">Thesis</div>
+                    <p style="font-size:0.95rem;line-height:1.5;">${hierarchy.whole.thesis}</p>
+                    ${hierarchy.whole.emotional_arc ? `<div style="margin-top:8px;font-size:0.8rem;color:var(--text-secondary);">Emotional Arc: ${hierarchy.whole.emotional_arc}</div>` : ''}
+                </div>`;
+            }
+            // Analysis badges
+            if (projectData.analysis) {
+                const a = projectData.analysis;
+                const diff = a.difficulty || a;
+                const eng = a.engagement || a;
+                html += `<div style="display:flex;gap:12px;margin-bottom:20px;flex-wrap:wrap;">
+                    ${diff.score !== undefined ? `<div style="background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:10px 16px;font-size:0.85rem;">Difficulty: <strong>${diff.score}/10</strong></div>` : ''}
+                    ${eng.score !== undefined ? `<div style="background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:10px 16px;font-size:0.85rem;">Engagement: <strong>${eng.score}/10</strong></div>` : ''}
+                    ${(a.gold_mine_rating || diff.days_estimate) ? `<div style="background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:10px 16px;font-size:0.85rem;">${a.gold_mine_rating || ''} ${diff.days_estimate ? `| ${diff.days_estimate} days` : ''}</div>` : ''}
+                </div>`;
+            }
+            // Parts
+            html += `<div class="level-cards-grid">`;
+            hierarchy.parts.forEach((part, i) => {
+                const prog = calculateScenesProgress(part.segments.flatMap(s => s.scenes));
+                html += `
+                    <div class="level-card" onclick="navPath=['part:${i}']; render();">
+                        <div class="level-card-header">
+                            <div>
+                                <div style="font-size:0.7rem;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px;">Part ${i + 1}</div>
+                                <div class="level-card-title">${part.name}</div>
+                                ${part.purpose ? `<div class="level-card-subtitle">${part.purpose}</div>` : ''}
+                            </div>
+                            <div style="text-align:right;font-size:0.8rem;color:var(--text-secondary);">${formatDuration(part.duration_seconds)}</div>
+                        </div>
+                        <div class="level-card-stats">
+                            <div class="level-card-stat">${part.segments.length} segments</div>
+                            <div class="level-card-stat">${part.sceneCount} scenes</div>
+                            <div class="level-card-stat">${part.shotCount} shots</div>
+                        </div>
+                        <div class="level-card-progress">
+                            <div class="level-card-progress-bar"><div class="level-card-progress-fill" style="width:${prog.percent}%"></div></div>
+                            <div style="font-size:0.75rem;color:var(--text-secondary);margin-top:4px;">${prog.completed}/${prog.total} assets</div>
+                        </div>
+                    </div>
+                `;
+            });
+            html += `</div>`;
+            return html;
+        }
+
+        // SEGMENTS LIST: Show segments as clickable cards
+        function renderSegmentsList(segments, parentPart) {
+            let html = `<div class="level-cards-grid">`;
+            segments.forEach(seg => {
+                const scenes = seg.scenes || [];
+                const prog = calculateScenesProgress(scenes);
+                const vo = getVoiceoverForLevel('segment', seg);
+                html += `
+                    <div class="level-card" onclick="navPath=[...navPath, 'segment:${seg.id}']; render();">
+                        <div class="level-card-header">
+                            <div>
+                                <div class="level-card-title">${seg.name}</div>
+                                ${seg.thematic_block ? `<div class="level-card-subtitle">${seg.thematic_block}</div>` : ''}
+                            </div>
+                            <div style="text-align:right;font-size:0.8rem;color:var(--text-secondary);">${formatDuration(seg.duration_seconds)}</div>
+                        </div>
+                        <div class="level-card-stats">
+                            <div class="level-card-stat">${scenes.length} scene${scenes.length !== 1 ? 's' : ''}</div>
+                            <div class="level-card-stat">${seg.shotCount || scenes.reduce((n, s) => n + s.shots.length, 0)} shots</div>
+                        </div>
+                        ${vo ? `<div class="level-card-vo">${vo.substring(0, 200)}${vo.length > 200 ? '...' : ''}</div>` : ''}
+                        <div class="level-card-progress">
+                            <div class="level-card-progress-bar"><div class="level-card-progress-fill" style="width:${prog.percent}%"></div></div>
+                            <div style="font-size:0.75rem;color:var(--text-secondary);margin-top:4px;">${prog.completed}/${prog.total} assets</div>
+                        </div>
+                    </div>
+                `;
+            });
+            html += `</div>`;
+            return html;
+        }
+
+        // SCENES LIST: Show scenes in a segment as clickable cards
+        function renderScenesList(scenes) {
+            let html = `<div class="level-cards-grid">`;
+            scenes.forEach(scene => {
+                const prog = calculateSceneProgress(scene);
+                html += `
+                    <div class="level-card" onclick="navPath=[...navPath, 'scene:${scene.scene_id}']; render();">
+                        <div class="level-card-header">
+                            <div style="display:flex;align-items:center;gap:10px;">
+                                ${gvsBadge(scene)}
+                                <div class="level-card-title">${scene.title}</div>
+                            </div>
+                            <div style="text-align:right;font-size:0.8rem;color:var(--text-secondary);">${formatDuration(scene.duration || scene.duration_seconds)}</div>
+                        </div>
+                        <div class="level-card-stats">
+                            <div class="level-card-stat">${scene.shots.length} shots</div>
+                            ${scene.gvs_category ? `<div class="level-card-stat">${scene.gvs_category.name}</div>` : ''}
+                        </div>
+                        ${scene.voiceover_text ? `<div class="level-card-vo">${scene.voiceover_text.substring(0, 200)}${scene.voiceover_text.length > 200 ? '...' : ''}</div>` : ''}
+                        <div class="level-card-progress">
+                            <div class="level-card-progress-bar"><div class="level-card-progress-fill" style="width:${prog.percent}%"></div></div>
+                            <div style="font-size:0.75rem;color:var(--text-secondary);margin-top:4px;">${prog.completed}/${prog.total} assets</div>
+                        </div>
+                    </div>
+                `;
+            });
+            html += `</div>`;
+            return html;
+        }
+
+        // SCENE SHOTS VIEW: Show the actual shot cards for one scene
+        function renderSceneShotsView(scene) {
+            let html = '';
+            // Scene header with GVS badge
+            html += `<div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap;">
+                ${gvsBadge(scene)}
+                <span style="font-size:0.85rem;color:var(--text-secondary);">${scene.shots.length} shots | ${formatDuration(scene.duration || scene.duration_seconds)}</span>
+            </div>`;
+
+            // Voiceover for this scene
+            if (scene.voiceover_text) {
+                html += `
+                    <div style="padding:12px 20px; background:#0a0a1a; border-radius:10px; margin-bottom:20px; border-left:3px solid var(--accent);">
+                        <div style="font-size:0.7rem; text-transform:uppercase; letter-spacing:0.5px; color:var(--accent); margin-bottom:6px; display:flex; align-items:center; gap:5px;">
+                            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>
+                            Scene Voiceover
+                        </div>
+                        <p style="font-size:0.85rem; line-height:1.7; color:var(--text-secondary);">${scene.voiceover_text}</p>
+                    </div>
+                `;
+            }
+
+            // Shot cards grid
+            html += `<div class="shots-grid">
+                ${scene.shots.map(shot => renderShotCard(shot, scene)).join('')}
+            </div>`;
+            return html;
+        }
+
+        // ======== SHOT CARD ========
+        function renderShotCard(shot, scene) {
+            const hasAsset = uploadedAssets[shot.shot_id];
+            const prompt = getEffectivePrompt(shot);
+            const assetRefs = getShotAssetRefs(shot);
+            const isGenerating = generatingShots.has(shot.shot_id);
+            const hasImage = hasAsset && hasAsset.type === 'image';
+
+            return `
+                <div class="shot-card ${hasAsset ? 'completed' : ''}"
+                     ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)"
+                     ondrop="handleDrop(event, '${shot.shot_id}')">
+                    <div class="asset-preview" onclick="openShotModal('${shot.shot_id}')">
+                        ${isGenerating ? `<div class="generating-overlay"><div class="spinner"></div><span>Generating...</span></div>` : ''}
+                        ${hasAsset ? `
+                            ${hasAsset.type === 'video'
+                                ? `<video src="${hasAsset.url}" muted></video>`
+                                : `<img src="${hasAsset.url}" alt="Shot preview">`}
+                        ` : `
+                            <div class="asset-placeholder">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+                                <span>Drop asset here<br>or click to view</span>
+                            </div>
+                        `}
+                        <div class="upload-zone">Drop to upload</div>
+                        <div class="shot-badge">${shot.shot_id.toUpperCase()}</div>
+                        <div class="shot-duration">${shot.duration}s</div>
+                        ${hasAsset ? `<button class="download-btn" onclick="event.stopPropagation(); downloadAsset('${shot.shot_id}')" title="Download asset">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        </button>` : ''}
+                        <div class="shot-status ${hasAsset ? 'completed' : 'pending'}">
+                            ${hasAsset
+                                ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>'
+                                : '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg>'}
+                        </div>
+                    </div>
+                    <div class="shot-info">
+                        <div class="shot-header">
+                            <span class="shot-type">${shot.shot_type || shot.gvs_properties?.purpose || ''} / ${shot.camera_movement || ''}</span>
+                            ${shot.frame_range ? `<span style="font-size:0.65rem;color:var(--text-secondary);margin-left:auto;">f${shot.frame_range[0]}-${shot.frame_range[1]}</span>` : ''}
+                        </div>
+                        <p class="shot-description">${shot.visual_description}</p>
+
+                        ${shot.voiceover_sync ? `
+                            <div class="vo-sync-line">
+                                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
+                                "${shot.voiceover_sync}"
+                            </div>
+                        ` : ''}
+
+                        ${shot.camera_properties ? `
+                            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
+                                ${shot.camera_properties.focal_length ? `<span class="cam-badge">${shot.camera_properties.focal_length}</span>` : ''}
+                                ${shot.camera_properties.speed ? `<span class="cam-badge">${shot.camera_properties.speed}</span>` : ''}
+                                ${shot.camera_properties.depth_of_field ? `<span class="cam-badge">DoF: ${shot.camera_properties.depth_of_field}</span>` : ''}
+                                ${shot.camera_properties.lighting ? `<span class="cam-badge">${shot.camera_properties.lighting.replace(/_/g, ' ')}</span>` : ''}
+                            </div>
+                        ` : ''}
+
+                        ${shot.gvs_properties?.movement_rationale ? `
+                            <div style="font-size:0.7rem;color:var(--text-secondary);font-style:italic;margin-bottom:8px;line-height:1.4;">
+                                ${shot.gvs_properties.movement_rationale}
+                            </div>
+                        ` : ''}
+
+                        ${shot.text_overlay ? `
+                            <div class="text-overlay-preview">
+                                <div class="text-overlay-label">Text Overlay</div>
+                                <div class="text-overlay-content">"${shot.text_overlay.content}"</div>
+                            </div>
+                        ` : ''}
+
+                        <div class="asset-requirements">
+                            <div class="asset-req-title">Required Assets</div>
+                            <div class="asset-tags">
+                                ${assetRefs.map(ref => {
+                                    let tagClass = '';
+                                    if (ref.startsWith('footage')) tagClass = 'stock';
+                                    else if (ref.startsWith('image')) tagClass = 'ai';
+                                    else if (ref.startsWith('ai_')) tagClass = 'ai';
+                                    else if (ref.startsWith('motion')) tagClass = 'motion';
+                                    else if (ref.startsWith('3d')) tagClass = '_3d';
+                                    else if (ref.includes('glow') || ref.includes('overlay') || ref.includes('effect') || ref.includes('grade') || ref.includes('label')) tagClass = 'motion';
+                                    return `<span class="asset-tag ${tagClass}">${ref}</span>`;
+                                }).join('')}
+                            </div>
+                        </div>
+
+                        ${prompt ? `
+                            <div class="ai-prompt-section">
+                                <div class="ai-prompt-label">
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 1 0 10 10H12V2z"/></svg>
+                                    ${customPrompts[shot.shot_id] ? 'Custom Prompt' : 'AI Prompt'}
+                                </div>
+                                <div class="ai-prompt">${prompt.substring(0, 150)}${prompt.length > 150 ? '...' : ''}</div>
+                            </div>
+                        ` : ''}
+
+                        <button class="upload-btn" onclick="triggerUpload('${shot.shot_id}')">
+                            ${hasAsset ? 'Replace Asset' : 'Upload Asset'}
+                        </button>
+
+                        <!-- Split generate button -->
+                        <div class="gen-split">
+                            <button class="generate-btn ${isGenerating ? 'generating' : ''}"
+                                    onclick="event.stopPropagation(); generateForShot('${shot.shot_id}')"
+                                    ${isGenerating ? 'disabled' : ''}>
+                                ${isGenerating
+                                    ? '<span class="spinner"></span> Generating...'
+                                    : `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 1 0 10 10H12V2z"/></svg> ${hasAsset ? 'Regenerate' : 'Generate'}`}
+                            </button>
+                            <div class="gen-split-toggle" onclick="event.stopPropagation(); toggleGenDropdown(this)">
+                                <span>&#9660;</span>
+                                <div class="gen-split-dropdown">
+                                    <button onclick="event.stopPropagation(); generateForShot('${shot.shot_id}', null, 1); closeAllDropdowns()">Generate 1</button>
+                                    <button onclick="event.stopPropagation(); generateForShot('${shot.shot_id}', null, 4); closeAllDropdowns()">Generate 4</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        ${hasImage ? `
+                            <button class="video-btn" onclick="event.stopPropagation(); generateVideoForShot('${shot.shot_id}')" ${isGenerating ? 'disabled' : ''}>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                                Turn into Video
+                            </button>
+                        ` : ''}
+                    </div>
+                </div>
+            `;
+        }
+
+        function toggleGenDropdown(el) {
+            const dd = el.querySelector('.gen-split-dropdown');
+            const isOpen = dd.classList.contains('open');
+            closeAllDropdowns();
+            if (!isOpen) dd.classList.add('open');
+        }
+
+        function closeAllDropdowns() {
+            document.querySelectorAll('.gen-split-dropdown').forEach(d => d.classList.remove('open'));
+        }
+
+        // Close dropdowns on outside click
+        document.addEventListener('click', () => closeAllDropdowns());
+
+        // ======== TIMELINE VIEW ========
+        function renderTimelineView() {
+            return `
+                <div class="timeline-view active">
+                    <div class="timeline-container">
+                        <div class="timeline">
+                            ${projectData.scenes.map(scene =>
+                                scene.shots.map(shot => `
+                                    <div class="timeline-shot ${uploadedAssets[shot.shot_id] ? 'completed' : ''}"
+                                         style="width: ${Math.max(shot.duration * 8, 60)}px"
+                                         onclick="openShotModal('${shot.shot_id}')">
+                                        <div class="timeline-shot-id">${shot.shot_id}</div>
+                                        <div class="timeline-shot-duration">${shot.duration}s</div>
+                                    </div>
+                                `).join('')
+                            ).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ======== LIST VIEW ========
+        function renderListView() {
+            const allShots = getAllShots();
+            return `
+                <table class="list-view-table">
+                    <thead>
+                        <tr>
+                            <th>Preview</th>
+                            <th>Shot</th>
+                            <th>Scene</th>
+                            <th>Description</th>
+                            <th>Duration</th>
+                            <th>Type</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${allShots.map(({ shot, scene }) => {
+                            const asset = uploadedAssets[shot.shot_id];
+                            const statusClass = asset ? (asset.type === 'video' ? 'has-video' : 'done') : 'empty';
+                            const statusLabel = asset ? (asset.type === 'video' ? 'Video' : 'Image') : 'Pending';
+                            return `
+                                <tr onclick="openShotModal('${shot.shot_id}')">
+                                    <td>
+                                        <div class="list-thumb">
+                                            ${asset ? (asset.type === 'video'
+                                                ? `<video src="${asset.url}" muted></video>`
+                                                : `<img src="${asset.url}">`)
+                                            : ''}
+                                        </div>
+                                    </td>
+                                    <td><strong style="color: var(--accent);">${shot.shot_id.toUpperCase()}</strong></td>
+                                    <td style="color: var(--text-secondary);">${scene.title.substring(0, 30)}</td>
+                                    <td style="max-width: 300px; color: var(--text-secondary);">${shot.visual_description.substring(0, 80)}...</td>
+                                    <td>${shot.duration}s</td>
+                                    <td><span class="shot-type">${shot.shot_type || shot.gvs_properties?.purpose || '-'}</span></td>
+                                    <td><span class="status-dot ${statusClass}"></span> ${statusLabel}</td>
+                                    <td>
+                                        <button class="btn btn-sm btn-secondary" onclick="event.stopPropagation(); generateForShot('${shot.shot_id}')" ${generatingShots.has(shot.shot_id) ? 'disabled' : ''}>
+                                            ${generatingShots.has(shot.shot_id) ? '<span class="spinner"></span>' : 'Generate'}
+                                        </button>
+                                        ${asset ? `<button class="btn btn-sm btn-secondary" onclick="event.stopPropagation(); downloadAsset('${shot.shot_id}')" style="margin-left: 4px;">DL</button>` : ''}
+                                    </td>
+                                </tr>
+                            `;
+                        }).join('')}
+                    </tbody>
+                </table>
+            `;
+        }
+
+        // ======== FOCUS VIEW ========
+        function renderFocusView() {
+            const allShots = getAllShots();
+            if (allShots.length === 0) return '<div class="empty-state"><h3>No shots</h3></div>';
+            if (focusIndex >= allShots.length) focusIndex = allShots.length - 1;
+            if (focusIndex < 0) focusIndex = 0;
+
+            const { shot, scene } = allShots[focusIndex];
+            const asset = uploadedAssets[shot.shot_id];
+            const prompt = getEffectivePrompt(shot);
+            const variants = shotVariants[shot.shot_id] || [];
+            const isGenerating = generatingShots.has(shot.shot_id);
+            const hasImage = asset && asset.type === 'image';
+
+            return `
+                <div class="focus-view">
+                    <div class="focus-nav">
+                        <button class="focus-nav-btn" onclick="focusPrev()" ${focusIndex <= 0 ? 'disabled' : ''}>&larr; Previous</button>
+                        <span style="color: var(--text-secondary);">${focusIndex + 1} / ${allShots.length}</span>
+                        <button class="focus-nav-btn" onclick="focusNext()" ${focusIndex >= allShots.length - 1 ? 'disabled' : ''}>Next &rarr;</button>
+                    </div>
+
+                    <div class="focus-card">
+                        <div class="focus-preview">
+                            ${isGenerating ? `<div class="generating-overlay"><div class="spinner" style="width:50px;height:50px;border-width:4px;"></div><span style="font-size:1.1rem;">Generating...</span></div>` : ''}
+                            ${asset ? (asset.type === 'video'
+                                ? `<video src="${asset.url}" controls style="width:100%;height:100%;"></video>`
+                                : `<img src="${asset.url}" alt="${shot.shot_id}">`)
+                            : `<div class="asset-placeholder" style="padding:60px;">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="width:80px;height:80px;"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+                                <span style="font-size:1.1rem;">No asset yet</span>
+                            </div>`}
+                        </div>
+                        <div class="focus-body">
+                            <div style="display:flex;justify-content:space-between;align-items:start;flex-wrap:wrap;gap:10px;">
+                                <div>
+                                    <div class="focus-shot-title">${shot.shot_id.toUpperCase()} &mdash; ${scene.title}</div>
+                                    <span class="shot-type" style="margin-top:4px;display:inline-block;">${shot.shot_type || shot.gvs_properties?.purpose || ''} / ${shot.camera_movement || ''} / ${shot.duration}s</span>
+                                </div>
+                                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                                    ${asset ? `<button class="btn btn-sm btn-secondary" onclick="downloadAsset('${shot.shot_id}')">Download</button>` : ''}
+                                    <button class="btn btn-sm btn-secondary" onclick="triggerUpload('${shot.shot_id}')">Upload</button>
+                                </div>
+                            </div>
+                            <p class="focus-shot-desc">${shot.visual_description}</p>
+
+                            ${scene.voiceover_text ? `
+                                <div style="padding:10px 14px; background:#0a0a1a; border-radius:8px; margin-bottom:16px; border-left:3px solid var(--accent);">
+                                    <div style="font-size:0.7rem; text-transform:uppercase; letter-spacing:0.5px; color:var(--accent); margin-bottom:6px; display:flex; align-items:center; gap:5px;">
+                                        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>
+                                        Scene Voiceover
+                                    </div>
+                                    <p style="font-size:0.82rem; line-height:1.7; color:var(--text-secondary);">${scene.voiceover_text}</p>
+                                </div>
+                            ` : ''}
+
+                            <!-- Prompt Editor -->
+                            <div class="detail-section">
+                                <h3>AI Prompt</h3>
+                                <textarea class="prompt-editor" id="focusPrompt" oninput="saveFocusPrompt('${shot.shot_id}')">${prompt}</textarea>
+                                <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
+                                    <div class="gen-split" style="flex:1;margin-top:0;">
+                                        <button class="generate-btn ${isGenerating ? 'generating' : ''}" style="margin-top:0;"
+                                                onclick="generateForShot('${shot.shot_id}', document.getElementById('focusPrompt').value)"
+                                                ${isGenerating ? 'disabled' : ''}>
+                                            ${isGenerating ? '<span class="spinner"></span> Generating...' : `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 1 0 10 10H12V2z"/></svg> Generate Image`}
+                                        </button>
+                                        <div class="gen-split-toggle" onclick="event.stopPropagation(); toggleGenDropdown(this)">
+                                            <span>&#9660;</span>
+                                            <div class="gen-split-dropdown">
+                                                <button onclick="event.stopPropagation(); generateForShot('${shot.shot_id}', document.getElementById('focusPrompt').value, 1); closeAllDropdowns()">Generate 1</button>
+                                                <button onclick="event.stopPropagation(); generateForShot('${shot.shot_id}', document.getElementById('focusPrompt').value, 4); closeAllDropdowns()">Generate 4</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    ${hasImage ? `
+                                        <button class="video-btn" style="flex:1;margin-top:0;" onclick="generateVideoForShot('${shot.shot_id}')" ${isGenerating ? 'disabled' : ''}>
+                                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                                            Turn into Video
+                                        </button>
+                                    ` : ''}
+                                </div>
+                            </div>
+
+                            <!-- Variants -->
+                            ${variants.length > 0 ? `
+                                <div class="detail-section">
+                                    <h3>Variants (${variants.length})</h3>
+                                    <div class="variants-grid">
+                                        ${variants.map((v, i) => {
+                                            const isSelected = asset && asset.url === v.url;
+                                            return `
+                                                <div class="variant-card ${isSelected ? 'selected' : ''}" onclick="selectVariant('${shot.shot_id}', ${i})">
+                                                    ${v.type === 'video' ? `<video src="${v.url}" muted></video>` : `<img src="${v.url}">`}
+                                                    <div class="variant-label">
+                                                        <span>#${i + 1}</span>
+                                                        ${isSelected ? '<span class="variant-select-badge">SELECTED</span>' : ''}
+                                                    </div>
+                                                </div>
+                                            `;
+                                        }).join('')}
+                                    </div>
+                                </div>
+                            ` : ''}
+
+                            <!-- Notes -->
+                            <div class="detail-section">
+                                <h3>Notes</h3>
+                                <textarea class="notes-input" placeholder="Add your notes here..."
+                                          onchange="saveNote('${shot.shot_id}', this.value)">${shotNotes[shot.shot_id] || ''}</textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function saveFocusPrompt(shotId) {
+            const el = document.getElementById('focusPrompt');
+            if (el) {
+                customPrompts[shotId] = el.value;
+                saveData();
+            }
+        }
+
+        function focusPrev() {
+            if (focusIndex > 0) { focusIndex--; render(); }
+        }
+
+        function focusNext() {
+            const allShots = getAllShots();
+            if (focusIndex < allShots.length - 1) { focusIndex++; render(); }
+        }
+
+        // ======== ASSETS VIEW ========
+        function renderAssetsView() {
+            // Tabbed view: Script/Voiceover | Asset Inventory
+            const subView = window._assetsSubView || 'script';
+            let html = `
+                <div style="display:flex;gap:8px;margin-bottom:20px;">
+                    <button class="btn ${subView === 'script' ? 'btn-primary' : 'btn-secondary'}" onclick="window._assetsSubView='script'; render();">Script / Voiceover</button>
+                    <button class="btn ${subView === 'inventory' ? 'btn-primary' : 'btn-secondary'}" onclick="window._assetsSubView='inventory'; render();">Asset Inventory</button>
+                </div>
+            `;
+
+            if (subView === 'script') {
+                html += renderScriptView();
+            } else {
+                html += renderAssetInventoryView();
+            }
+            return html;
+        }
+
+        function renderScriptView() {
+            let html = '';
+            projectData.scenes.forEach((scene, i) => {
+                const sceneProgress = calculateSceneProgress(scene);
+                html += `
+                    <div style="margin-bottom:30px; background:var(--bg-card); border-radius:12px; border:1px solid var(--border); overflow:hidden;">
+                        <div style="padding:16px 20px; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center;">
+                            <div style="display:flex; align-items:center; gap:12px;">
+                                <div class="scene-number">${i + 1}</div>
+                                ${gvsBadge(scene)}
+                                <div>
+                                    <div style="font-weight:600; font-size:1rem;">${scene.title}</div>
+                                    <div style="font-size:0.8rem; color:var(--text-secondary);">${formatDuration(scene.duration || scene.duration_seconds)} | ${scene.shots.length} shots | ${scene.mood || ''} | ${scene.pacing || ''}</div>
+                                </div>
+                            </div>
+                            <div class="scene-progress">
+                                <div class="scene-progress-bar"><div class="scene-progress-fill" style="width:${sceneProgress.percent}%"></div></div>
+                                <span style="font-size:0.8rem;color:var(--text-secondary);">${sceneProgress.completed}/${sceneProgress.total}</span>
+                            </div>
+                        </div>
+
+                        ${scene.voiceover_text ? `
+                            <div style="padding:16px 20px; background:#0a0a1a; border-bottom:1px solid var(--border);">
+                                <div style="font-size:0.7rem; text-transform:uppercase; letter-spacing:0.5px; color:var(--accent); margin-bottom:8px; display:flex; align-items:center; gap:6px;">
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+                                    Voiceover
+                                </div>
+                                <p style="line-height:1.8; font-size:0.9rem; color:var(--text-primary);">${scene.voiceover_text}</p>
+                            </div>
+                        ` : ''}
+
+                        <div style="padding:16px 20px;">
+                            <div style="font-size:0.7rem; text-transform:uppercase; letter-spacing:0.5px; color:var(--text-secondary); margin-bottom:10px;">Narrative</div>
+                            <p style="line-height:1.6; font-size:0.85rem; color:var(--text-secondary);">${scene.narrative || ''}</p>
+                        </div>
+
+                        <div style="padding:0 20px 16px 20px;">
+                            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                                ${scene.shots.map(shot => {
+                                    const hasAsset = uploadedAssets[shot.shot_id];
+                                    return `<div onclick="openShotModal('${shot.shot_id}')" style="cursor:pointer; padding:6px 12px; border-radius:6px; font-size:0.75rem; font-weight:600; border:1px solid ${hasAsset ? 'var(--success)' : 'var(--border)'}; background:${hasAsset ? 'rgba(74,222,128,0.1)' : 'var(--bg-hover)'}; color:${hasAsset ? 'var(--success)' : 'var(--text-secondary)'}; transition:all 0.15s;" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='${hasAsset ? 'var(--success)' : 'var(--border)'}'">${shot.shot_id}</div>`;
+                                }).join('')}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            return html;
+        }
+
+        function renderAssetInventoryView() {
+            if (!projectData.assets) {
+                return '<div class="empty-state"><h3>No asset definitions found</h3></div>';
+            }
+            let html = '';
+            const categoryNames = { footage: 'Footage', images: 'Images', '3d': '3D Assets', three_d: '3D Assets', motion_graphics: 'Motion Graphics' };
+            const categories = Object.keys(projectData.assets);
+
+            categories.forEach(category => {
+                const catData = projectData.assets[category];
+                if (!catData) return;
+                const displayName = categoryNames[category] || category.replace(/_/g, ' ');
+
+                // Check if it has subcategories (object with arrays) or is a flat array
+                if (Array.isArray(catData)) {
+                    if (catData.length === 0) return;
+                    html += `<h2 style="margin: 20px 0 15px;">${displayName} (${catData.length})</h2>`;
+                    html += renderAssetGrid(catData, category);
+                } else if (typeof catData === 'object') {
+                    const subKeys = Object.keys(catData);
+                    const totalItems = subKeys.reduce((n, k) => n + (Array.isArray(catData[k]) ? catData[k].length : 0), 0);
+                    if (totalItems === 0) return;
+                    html += `<h2 style="margin: 20px 0 10px;">${displayName} (${totalItems})</h2>`;
+                    subKeys.forEach(sub => {
+                        const items = catData[sub];
+                        if (!Array.isArray(items) || items.length === 0) return;
+                        const subLabel = sub.replace(/_/g, ' ');
+                        const isBlocking = sub.includes('blocking');
+                        const isHigh = sub.includes('high');
+                        html += `<h3 style="margin:12px 0 8px;font-size:0.85rem;color:${isBlocking ? 'var(--accent)' : isHigh ? 'var(--warning)' : 'var(--text-secondary)'};text-transform:capitalize;">${subLabel} (${items.length})</h3>`;
+                        html += renderAssetGrid(items, category);
+                    });
+                }
+            });
+            return html || '<div class="empty-state"><h3>No assets defined</h3></div>';
+        }
+
+        function renderAssetGrid(items, category) {
+            return `<div class="assets-grid">
+                ${items.map(asset => `
+                    <div class="asset-card">
+                        <div class="asset-card-preview">
+                            <span style="color: var(--text-secondary); font-size: 0.8rem;">${asset.type || category}</span>
+                            ${asset.blocking ? '<span style="position:absolute;top:6px;right:6px;font-size:0.6rem;background:var(--accent);color:white;padding:2px 6px;border-radius:3px;">BLOCKING</span>' : ''}
+                        </div>
+                        <div class="asset-card-info">
+                            <div class="asset-card-id">${asset.asset_id}</div>
+                            <div class="asset-card-desc">${(asset.description || '').substring(0, 100)}${(asset.description || '').length > 100 ? '...' : ''}</div>
+                            ${asset.specs ? `<div style="font-size:0.7rem;color:var(--text-secondary);margin-top:4px;line-height:1.3;">${asset.specs.substring(0, 120)}${asset.specs.length > 120 ? '...' : ''}</div>` : ''}
+                            <div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:6px;">
+                                ${asset.software ? `<span class="task-tool-tag">${asset.software}</span>` : ''}
+                                ${asset.estimated_hours ? `<span class="task-tool-tag">${asset.estimated_hours}h</span>` : ''}
+                                ${asset.can_use_stock ? `<span class="task-tool-tag" style="color:var(--success);">stock OK</span>` : ''}
+                                ${asset.animation_specs ? `<span class="task-tool-tag" style="color:var(--ai-purple);">animated</span>` : ''}
+                                ${asset.complexity ? `<span class="task-tool-tag">${asset.complexity}</span>` : ''}
+                            </div>
+                            ${(asset.ai_prompt || asset.generation_prompt) ? `<div style="margin-top: 6px; font-size: 0.7rem; color: #c084fc;">Has AI prompt</div>` : ''}
+                            ${asset.designer_brief ? `<div style="margin-top:4px;font-size:0.7rem;color:var(--warning);">Brief: ${asset.designer_brief.substring(0, 80)}...</div>` : ''}
+                        </div>
+                    </div>
+                `).join('')}
+            </div>`;
+        }
+
+        // ======== AUDIO PANEL ========
+        function renderAudioPanel() {
+            const audio = projectData.audio;
+            if (!audio) return '<div class="empty-state"><h3>No audio data in this spec</h3></div>';
+            let html = '';
+
+            // Music tracks
+            if (audio.music && audio.music.length > 0) {
+                html += `<h2 style="margin-bottom:16px;display:flex;align-items:center;gap:8px;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+                    Music Tracks (${audio.music.length})
+                </h2>`;
+                html += `<div class="audio-panel">`;
+                audio.music.forEach(track => {
+                    html += `
+                        <div class="audio-card">
+                            <div class="audio-card-header">
+                                <div class="audio-card-title">${track.track_id || track.name || 'Track'}</div>
+                                <div class="audio-card-meta">${track.timing || ''}</div>
+                            </div>
+                            ${track.description ? `<p style="font-size:0.85rem;color:var(--text-secondary);line-height:1.5;margin-bottom:8px;">${track.description}</p>` : ''}
+                            ${track.mood ? `<div style="font-size:0.8rem;margin-bottom:6px;">Mood: <span style="color:var(--warning);">${track.mood}</span></div>` : ''}
+                            ${track.tempo ? `<div style="font-size:0.8rem;margin-bottom:6px;">Tempo: ${track.tempo}</div>` : ''}
+                            ${track.source_priority ? `<div style="font-size:0.75rem;color:var(--text-secondary);margin-bottom:6px;">Source: ${Array.isArray(track.source_priority) ? track.source_priority.join(' > ') : track.source_priority}</div>` : ''}
+                            ${track.structure ? `<div style="font-size:0.75rem;color:var(--text-secondary);margin-bottom:8px;">
+                                ${(track.structure.movements || []).map(m => `<div style="margin-top:4px;">Movement: ${m.name || ''} (${m.timing || ''}) — ${m.description || ''}</div>`).join('')}
+                            </div>` : ''}
+                            ${track.suno_prompt ? `
+                                <div class="suno-prompt">
+                                    <div style="font-size:0.65rem;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:6px;opacity:0.7;">Suno AI Prompt</div>
+                                    ${track.suno_prompt}
+                                </div>
+                            ` : ''}
+                        </div>
+                    `;
+                });
+                html += `</div>`;
+            }
+
+            // Sound Effects
+            if (audio.sound_effects && audio.sound_effects.length > 0) {
+                html += `<h2 style="margin:30px 0 16px;display:flex;align-items:center;gap:8px;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                    Sound Effects (${audio.sound_effects.length})
+                </h2>`;
+                html += `<div class="sfx-list">`;
+                audio.sound_effects.forEach(sfx => {
+                    html += `
+                        <div class="sfx-item">
+                            <div>
+                                <div style="font-weight:500;">${sfx.sfx_id || sfx.name || 'SFX'}</div>
+                                <div style="font-size:0.8rem;color:var(--text-secondary);">${sfx.description || ''}</div>
+                                ${sfx.source ? `<div style="font-size:0.7rem;color:var(--text-secondary);margin-top:2px;">Source: ${sfx.source}</div>` : ''}
+                            </div>
+                            <div class="sfx-timing">${sfx.timing || sfx.scenes?.join(', ') || ''}</div>
+                        </div>
+                    `;
+                });
+                html += `</div>`;
+            }
+
+            // Voiceover timing markers
+            if (audio.voiceover) {
+                html += `<h2 style="margin:30px 0 16px;display:flex;align-items:center;gap:8px;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>
+                    Voiceover
+                </h2>`;
+                const vo = audio.voiceover;
+                html += `<div class="audio-card" style="max-width:600px;">`;
+                if (vo.style) html += `<div style="font-size:0.85rem;margin-bottom:8px;">Style: <strong>${vo.style}</strong></div>`;
+                if (vo.pacing) html += `<div style="font-size:0.85rem;margin-bottom:8px;">Pacing: ${vo.pacing}</div>`;
+                if (vo.timing_markers && vo.timing_markers.length > 0) {
+                    html += `<div style="margin-top:12px;"><div style="font-size:0.75rem;text-transform:uppercase;letter-spacing:0.5px;color:var(--text-secondary);margin-bottom:8px;">Timing Markers</div>`;
+                    vo.timing_markers.forEach(m => {
+                        html += `<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border);font-size:0.85rem;">
+                            <span>${m.marker || m.text || ''}</span>
+                            <span style="color:var(--text-secondary);">${m.time || m.timestamp || ''}</span>
+                        </div>`;
+                    });
+                    html += `</div>`;
+                }
+                html += `</div>`;
+            }
+
+            return html || '<div class="empty-state"><h3>No audio data</h3></div>';
+        }
+
+        // ======== WORKFLOW PANEL ========
+        function renderWorkflowPanel() {
+            const wf = projectData.workflow;
+            if (!wf) return '<div class="empty-state"><h3>No workflow data in this spec</h3></div>';
+            let html = `<div class="workflow-grid">`;
+
+            // Automated tasks
+            if (wf.automated_tasks && wf.automated_tasks.length > 0) {
+                html += `<div>
+                    <h2 style="margin-bottom:16px;display:flex;align-items:center;gap:8px;">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--ai-purple)" stroke-width="2"><path d="M12 2a10 10 0 1 0 10 10H12V2z"/></svg>
+                        Automated Tasks (${wf.automated_tasks.length})
+                    </h2>
+                    <div class="task-list">
+                        ${wf.automated_tasks.map((task, i) => `
+                            <div class="task-item">
+                                <div class="task-item-icon auto">${i + 1}</div>
+                                <div class="task-item-body">
+                                    <div class="task-item-name">${task.task || task.name || 'Task'}</div>
+                                    ${task.description ? `<div class="task-item-desc">${task.description}</div>` : ''}
+                                    ${task.agent ? `<div style="font-size:0.7rem;color:var(--ai-purple);margin-top:3px;">Agent: ${task.agent}</div>` : ''}
+                                    ${task.estimated_hours ? `<div style="font-size:0.7rem;color:var(--text-secondary);margin-top:2px;">${task.estimated_hours}h estimated</div>` : ''}
+                                    ${task.tools || task.tool ? `<div class="task-item-tools">
+                                        ${(task.tools || [task.tool]).map(t => `<span class="task-tool-tag">${t}</span>`).join('')}
+                                    </div>` : ''}
+                                    ${task.inputs ? `<div class="task-item-tools">${task.inputs.map(inp => `<span class="task-tool-tag">${inp}</span>`).join('')}</div>` : ''}
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>`;
+            }
+
+            // Human tasks
+            if (wf.human_tasks && wf.human_tasks.length > 0) {
+                html += `<div>
+                    <h2 style="margin-bottom:16px;display:flex;align-items:center;gap:8px;">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                        Human Tasks (${wf.human_tasks.length})
+                    </h2>
+                    <div class="task-list">
+                        ${wf.human_tasks.map((task, i) => `
+                            <div class="task-item">
+                                <div class="task-item-icon human">${i + 1}</div>
+                                <div class="task-item-body">
+                                    <div class="task-item-name">${task.task || task.name || 'Task'}</div>
+                                    ${task.role ? `<div style="font-size:0.7rem;color:#60a5fa;margin-top:3px;">Role: ${task.role}</div>` : ''}
+                                    ${task.priority ? `<div style="font-size:0.7rem;color:${task.priority === 'blocking' ? 'var(--accent)' : task.priority === 'high' ? 'var(--warning)' : 'var(--text-secondary)'};margin-top:2px;">${task.priority} priority</div>` : ''}
+                                    ${task.estimated_hours ? `<div style="font-size:0.7rem;color:var(--text-secondary);margin-top:2px;">${task.estimated_hours}h estimated</div>` : ''}
+                                    ${task.items ? `<div class="task-item-desc" style="margin-top:6px;">${task.items.join(', ')}</div>` : ''}
+                                    ${task.deliverables ? `<div class="task-item-tools">${task.deliverables.map(d => `<span class="task-tool-tag">${d}</span>`).join('')}</div>` : ''}
+                                    ${task.skills ? `<div class="task-item-tools">
+                                        ${(Array.isArray(task.skills) ? task.skills : [task.skills]).map(s => `<span class="task-tool-tag">${s}</span>`).join('')}
+                                    </div>` : ''}
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>`;
+            }
+
+            html += `</div>`;
+
+            // Dependencies (can be array or object with blocking/parallel/sequential)
+            if (wf.dependencies) {
+                html += `<h3 style="margin:24px 0 12px;">Dependencies</h3>`;
+                html += `<div style="display:flex;flex-direction:column;gap:6px;">`;
+                if (Array.isArray(wf.dependencies)) {
+                    wf.dependencies.forEach(dep => {
+                        html += `<div style="font-size:0.85rem;padding:8px 12px;background:var(--bg-card);border:1px solid var(--border);border-radius:6px;">
+                            <strong>${dep.task || dep.from || ''}</strong> ${dep.depends_on ? `depends on <strong>${dep.depends_on}</strong>` : dep.to ? `&rarr; <strong>${dep.to}</strong>` : ''}
+                            ${dep.reason ? `<span style="color:var(--text-secondary);"> — ${dep.reason}</span>` : ''}
+                        </div>`;
+                    });
+                } else {
+                    if (wf.dependencies.blocking && wf.dependencies.blocking.length > 0) {
+                        html += `<div style="font-size:0.85rem;padding:8px 12px;background:var(--bg-card);border:1px solid var(--border);border-radius:6px;">
+                            <span style="color:var(--accent);font-weight:600;">Blocking:</span> ${wf.dependencies.blocking.join(', ')}
+                        </div>`;
+                    }
+                    if (wf.dependencies.parallel && wf.dependencies.parallel.length > 0) {
+                        html += `<div style="font-size:0.85rem;padding:8px 12px;background:var(--bg-card);border:1px solid var(--border);border-radius:6px;">
+                            <span style="color:var(--success);font-weight:600;">Parallel:</span> ${wf.dependencies.parallel.join(', ')}
+                        </div>`;
+                    }
+                    if (wf.dependencies.sequential && wf.dependencies.sequential.length > 0) {
+                        html += `<div style="font-size:0.85rem;padding:8px 12px;background:var(--bg-card);border:1px solid var(--border);border-radius:6px;">
+                            <span style="color:var(--warning);font-weight:600;">Sequential:</span> ${wf.dependencies.sequential.join(', ')}
+                        </div>`;
+                    }
+                }
+                html += `</div>`;
+            }
+
+            return html;
+        }
+
+        // ======== VIEW SWITCHING ========
+        function switchView(view) {
+            currentView = view;
+            render();
+        }
+
+        function toggleScene(sceneId) {
+            const element = document.getElementById(sceneId);
+            if (element) element.style.display = element.style.display === 'none' ? 'grid' : 'none';
+        }
+
+        // ======== FILE UPLOAD ========
+        function triggerUpload(shotId) {
+            currentUploadShotId = shotId;
+            document.getElementById('globalFileInput').click();
+        }
+
+        document.getElementById('globalFileInput').addEventListener('change', function(e) {
+            if (e.target.files.length > 0 && currentUploadShotId) {
+                handleFile(e.target.files[0], currentUploadShotId);
+                e.target.value = '';
+            }
+        });
+
+        function handleFile(file, shotId) {
+            const reader = new FileReader();
+            reader.onload = async function(e) {
+                const isVideo = file.type.startsWith('video/');
+                uploadedAssets[shotId] = { url: e.target.result, type: isVideo ? 'video' : 'image', filename: file.name };
+                await saveAsset(shotId);
+                render();
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function handleDragOver(e) { e.preventDefault(); e.currentTarget.classList.add('drag-over'); }
+        function handleDragLeave(e) { e.currentTarget.classList.remove('drag-over'); }
+        function handleDrop(e, shotId) {
+            e.preventDefault();
+            e.currentTarget.classList.remove('drag-over');
+            if (e.dataTransfer.files.length > 0) handleFile(e.dataTransfer.files[0], shotId);
+        }
+
+        // ======== SHOT LOOKUP ========
+        function findShot(shotId) {
+            for (const scene of projectData.scenes) {
+                for (const shot of scene.shots) {
+                    if (shot.shot_id === shotId) return { shot, scene };
+                }
+            }
+            return null;
+        }
+
+        // ======== SHOT MODAL ========
+        function openShotModal(shotId) {
+            const result = findShot(shotId);
+            if (!result) return;
+            const { shot, scene } = result;
+            const hasAsset = uploadedAssets[shotId];
+            const prompt = getEffectivePrompt(shot);
+            const notes = shotNotes[shotId] || '';
+            const variants = shotVariants[shotId] || [];
+            const hasImage = hasAsset && hasAsset.type === 'image';
+
+            document.getElementById('modalTitle').textContent = `${shot.shot_id.toUpperCase()} - ${scene.title}`;
+            document.getElementById('modalBody').innerHTML = `
+                <div class="modal-preview">
+                    ${hasAsset ? (hasAsset.type === 'video'
+                        ? `<video src="${hasAsset.url}" controls></video>`
+                        : `<img src="${hasAsset.url}" alt="Shot preview">`)
+                    : `<div class="asset-placeholder"><span>No asset uploaded</span></div>`}
+                </div>
+
+                <div class="detail-section">
+                    <h3>Visual Description</h3>
+                    <p>${shot.visual_description}</p>
+                </div>
+
+                <div class="detail-grid">
+                    <div class="detail-item"><label>Duration</label><span>${shot.duration} seconds</span></div>
+                    <div class="detail-item"><label>Shot Type</label><span>${shot.shot_type || shot.gvs_properties?.purpose || 'N/A'}</span></div>
+                    <div class="detail-item"><label>Camera Movement</label><span>${shot.camera_movement || 'N/A'}</span></div>
+                    <div class="detail-item"><label>Composition</label><span>${shot.composition || 'Not specified'}</span></div>
+                </div>
+
+                ${shot.text_overlay ? `
+                    <div class="detail-section">
+                        <h3>Text Overlay</h3>
+                        <div class="detail-grid">
+                            <div class="detail-item"><label>Content</label><span>"${shot.text_overlay.content}"</span></div>
+                            <div class="detail-item"><label>Style</label><span>${shot.text_overlay.style}</span></div>
+                            <div class="detail-item"><label>Animation</label><span>${shot.text_overlay.animation}</span></div>
+                            <div class="detail-item"><label>Position</label><span>${shot.text_overlay.position}</span></div>
+                        </div>
+                    </div>
+                ` : ''}
+
+                ${shot.animation_notes ? `<div class="detail-section"><h3>Animation Notes</h3><p>${shot.animation_notes}</p></div>` : ''}
+
+                <!-- AI Prompt (always editable) -->
+                <div class="detail-section">
+                    <h3>AI Generation Prompt</h3>
+                    <textarea class="prompt-editor" id="modalPrompt_${shotId}">${prompt}</textarea>
+                    <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
+                        <div class="gen-split" style="flex:1;margin-top:0;">
+                            <button class="generate-btn ${generatingShots.has(shotId) ? 'generating' : ''}" style="margin-top:0;"
+                                    onclick="customPrompts['${shotId}']=document.getElementById('modalPrompt_${shotId}').value; saveData(); generateForShot('${shotId}', document.getElementById('modalPrompt_${shotId}').value)"
+                                    ${generatingShots.has(shotId) ? 'disabled' : ''}>
+                                ${generatingShots.has(shotId) ? '<span class="spinner"></span> Generating...'
+                                    : `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 1 0 10 10H12V2z"/></svg> Generate Image`}
+                            </button>
+                            <div class="gen-split-toggle" onclick="event.stopPropagation(); toggleGenDropdown(this)">
+                                <span>&#9660;</span>
+                                <div class="gen-split-dropdown">
+                                    <button onclick="event.stopPropagation(); customPrompts['${shotId}']=document.getElementById('modalPrompt_${shotId}').value; saveData(); generateForShot('${shotId}', document.getElementById('modalPrompt_${shotId}').value, 1); closeAllDropdowns()">Generate 1</button>
+                                    <button onclick="event.stopPropagation(); customPrompts['${shotId}']=document.getElementById('modalPrompt_${shotId}').value; saveData(); generateForShot('${shotId}', document.getElementById('modalPrompt_${shotId}').value, 4); closeAllDropdowns()">Generate 4</button>
+                                </div>
+                            </div>
+                        </div>
+                        ${hasImage ? `
+                            <button class="video-btn" style="flex:1;margin-top:0;" onclick="generateVideoForShot('${shotId}')" ${generatingShots.has(shotId) ? 'disabled' : ''}>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                                Turn into Video
+                            </button>
+                        ` : ''}
+                    </div>
+                </div>
+
+                ${variants.length > 0 ? `
+                    <div class="detail-section">
+                        <h3>Variants (${variants.length})</h3>
+                        <div class="variants-grid">
+                            ${variants.map((v, i) => {
+                                const isSelected = hasAsset && hasAsset.url === v.url;
+                                return `
+                                    <div class="variant-card ${isSelected ? 'selected' : ''}" onclick="selectVariant('${shotId}', ${i}); openShotModal('${shotId}')">
+                                        ${v.type === 'video' ? `<video src="${v.url}" muted></video>` : `<img src="${v.url}">`}
+                                        <div class="variant-label">
+                                            <span>#${i + 1}</span>
+                                            ${isSelected ? '<span class="variant-select-badge">SELECTED</span>' : ''}
+                                        </div>
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+                ` : ''}
+
+                <div class="detail-section">
+                    <h3>Notes</h3>
+                    <textarea class="notes-input" placeholder="Add your notes here..."
+                              onchange="saveNote('${shotId}', this.value)">${notes}</textarea>
+                </div>
+
+                <div style="display:flex;gap:10px;margin-top:10px;">
+                    <button class="btn btn-primary" style="flex:1;" onclick="triggerUpload('${shotId}'); closeModal();">
+                        ${hasAsset ? 'Replace Asset' : 'Upload Asset'}
+                    </button>
+                    ${hasAsset ? `<button class="btn btn-secondary" style="flex:1;" onclick="downloadAsset('${shotId}')">Download</button>` : ''}
+                </div>
+
+                ${hasAsset ? `
+                    <button class="btn btn-secondary" style="width: 100%; margin-top: 10px; color: var(--accent); border-color: var(--accent);" onclick="removeAsset('${shotId}')">
+                        Remove Asset
+                    </button>
+                ` : ''}
+            `;
+
+            document.getElementById('shotModal').classList.add('active');
+        }
+
+        function closeModal() { document.getElementById('shotModal').classList.remove('active'); }
+
+        function saveNote(shotId, note) { shotNotes[shotId] = note; saveData(); }
+
+        async function removeAsset(shotId) {
+            delete uploadedAssets[shotId];
+            await idbDelete('assets', shotId);
+            closeModal();
+            render();
+        }
+
+        async function resetProject() {
+            if (confirm('Are you sure you want to start a new project? This will clear all current data and uploaded assets.')) {
+                projectData = null; uploadedAssets = {}; shotNotes = {}; customPrompts = {}; shotVariants = {};
+                loadedSpecFiles = [];
+                navPath = [];
+                localStorage.removeItem('storyboarder_project');
+                localStorage.removeItem('storyboarder_assets');
+                localStorage.removeItem('storyboarder_notes');
+                localStorage.removeItem('storyboarder_custom_prompts');
+                localStorage.removeItem('storyboarder_variants');
+                localStorage.removeItem('storyboarder_loaded_files');
+                await idbClear('assets');
+                await idbClear('variants');
+                render();
+            }
+        }
+
+        function exportProject() {
+            const exportData = { projectData, uploadedAssets, shotNotes, customPrompts, shotVariants, loadedFileNames: loadedSpecFiles.map(f => f.filename), exportDate: new Date().toISOString() };
+            const blob = new Blob([JSON.stringify(exportData, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `storyboarder_export_${Date.now()}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function importProject(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = async function(event) {
+                try {
+                    const data = JSON.parse(event.target.result);
+                    if (data.projectData) {
+                        // Exported project with assets
+                        projectData = data.projectData;
+                        uploadedAssets = data.uploadedAssets || {};
+                        shotNotes = data.shotNotes || {};
+                        customPrompts = data.customPrompts || {};
+                        shotVariants = data.shotVariants || {};
+                        loadedSpecFiles = [{ filename: file.name, data: data.projectData }];
+                    } else if (data.scenes) {
+                        // Raw production spec (old or new GVS format) — replaces current project
+                        loadedSpecFiles = [{ filename: file.name, data }];
+                        projectData = data;
+                    } else {
+                        alert('Invalid project file. Expected "scenes" array or exported project.');
+                        return;
+                    }
+                    navPath = [];
+                    saveData();
+                    for (const [id, asset] of Object.entries(uploadedAssets)) { await idbPut('assets', id, asset); }
+                    for (const [id, vars] of Object.entries(shotVariants)) { await idbPut('variants', id, vars); }
+                    localStorage.setItem('storyboarder_project', JSON.stringify(projectData));
+                    localStorage.setItem('storyboarder_loaded_files', JSON.stringify(loadedSpecFiles.map(f => f.filename)));
+                    render();
+                } catch (err) {
+                    alert('Error parsing file: ' + err.message);
+                }
+            };
+            reader.readAsText(file);
+            e.target.value = '';
+        }
+
+        // Handle "Add Spec" button — merges into current project instead of replacing
+        function handleAddSpec(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = async function(event) {
+                try {
+                    const data = JSON.parse(event.target.result);
+                    if (!data.scenes) {
+                        alert('Invalid spec file. Expected a JSON with "scenes" array.');
+                        return;
+                    }
+                    await addSpecFile(file.name, data);
+                } catch (err) {
+                    alert('Error parsing spec file: ' + err.message);
+                }
+            };
+            reader.readAsText(file);
+            e.target.value = '';
+        }
+
+        // ======== INIT ========
+        async function init() {
+            console.log('[Storyboarder] Initializing...');
+            console.log('[Storyboarder] Origin:', window.location.origin);
+            console.log('[Storyboarder] Protocol:', window.location.protocol);
+
+            await loadSavedData();
+            await migrateFromLocalStorage(); // migrate old localStorage data if present
+
+            const savedProject = localStorage.getItem('storyboarder_project');
+            if (savedProject) {
+                try {
+                    projectData = JSON.parse(savedProject);
+                    // Reconstruct loadedSpecFiles from saved filenames if possible
+                    const savedFileNames = localStorage.getItem('storyboarder_loaded_files');
+                    if (savedFileNames) {
+                        const names = JSON.parse(savedFileNames);
+                        // We can't reload the original files, so just note them as loaded
+                        if (loadedSpecFiles.length === 0 && projectData) {
+                            loadedSpecFiles = [{ filename: names[0] || 'project.json', data: projectData }];
+                        }
+                    } else if (projectData && loadedSpecFiles.length === 0) {
+                        loadedSpecFiles = [{ filename: 'project.json', data: projectData }];
+                    }
+                } catch (e) { console.error('Error loading saved project:', e); }
+            }
+            if (!projectData) {
+                try {
+                    const response = await fetch('production_spec_planets.json');
+                    if (response.ok) {
+                        projectData = await response.json();
+                        loadedSpecFiles = [{ filename: 'production_spec_planets.json', data: projectData }];
+                        localStorage.setItem('storyboarder_project', JSON.stringify(projectData));
+                    }
+                } catch (e) { console.log('Could not load default project file'); }
+            }
+
+            console.log('[Storyboarder] Init complete. Assets:', Object.keys(uploadedAssets).length, 'Variants:', Object.keys(shotVariants).length);
+
+            // Warn if using file:// protocol
+            if (window.location.protocol === 'file:') {
+                setTimeout(() => showToast('Tip: Run "node server.mjs" and use http://localhost:9876 for best results. file:// protocol may lose data.', 'error'), 500);
+            }
+
+            render();
+        }
+
+        // Close modal on outside click
+        document.getElementById('shotModal').addEventListener('click', function(e) { if (e.target === this) closeModal(); });
+        document.getElementById('settingsModal').addEventListener('click', function(e) { if (e.target === this) closeSettings(); });
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') { closeModal(); closeSettings(); }
+            // Arrow keys for Focus view
+            if (currentView === 'focus' && !e.target.matches('textarea, input')) {
+                if (e.key === 'ArrowLeft') focusPrev();
+                if (e.key === 'ArrowRight') focusNext();
+            }
+        });
+
+        // Prevent browser from opening dropped files
+        document.addEventListener('dragover', function(e) { e.preventDefault(); document.body.classList.add('dragging'); });
+        document.addEventListener('dragleave', function(e) { if (e.relatedTarget === null) document.body.classList.remove('dragging'); });
+        document.addEventListener('drop', function(e) {
+            e.preventDefault();
+            if (e.dataTransfer.files.length > 0) {
+                const file = e.dataTransfer.files[0];
+                if (file.name.endsWith('.json')) {
+                    const reader = new FileReader();
+                    reader.onload = async function(event) {
+                        try {
+                            const data = JSON.parse(event.target.result);
+                            if (data.projectData) {
+                                projectData = data.projectData;
+                                uploadedAssets = data.uploadedAssets || {};
+                                shotNotes = data.shotNotes || {};
+                                customPrompts = data.customPrompts || {};
+                                shotVariants = data.shotVariants || {};
+                                loadedSpecFiles = [{ filename: file.name, data: data.projectData }];
+                            } else if (data.scenes) {
+                                // If project already loaded, offer to add or replace
+                                if (projectData && loadedSpecFiles.length > 0) {
+                                    if (confirm(`Add "${file.name}" to the current project? (Cancel to replace instead)`)) {
+                                        await addSpecFile(file.name, data);
+                                        document.body.classList.remove('dragging');
+                                        return;
+                                    }
+                                }
+                                // Replace
+                                loadedSpecFiles = [{ filename: file.name, data }];
+                                projectData = data;
+                            } else { alert('Invalid project file. Expected "scenes" array or exported project.'); return; }
+                            navPath = [];
+                            saveData();
+                            for (const [id, asset] of Object.entries(uploadedAssets)) { await idbPut('assets', id, asset); }
+                            for (const [id, vars] of Object.entries(shotVariants)) { await idbPut('variants', id, vars); }
+                            localStorage.setItem('storyboarder_project', JSON.stringify(projectData));
+                            localStorage.setItem('storyboarder_loaded_files', JSON.stringify(loadedSpecFiles.map(f => f.filename)));
+                            render();
+                        } catch (err) { alert('Error parsing JSON file: ' + err.message); }
+                    };
+                    reader.readAsText(file);
+                }
+            }
+            document.body.classList.remove('dragging');
+        });
+
+        // Toast notification
+        function showToast(message, type = 'info') {
+            let container = document.getElementById('toastContainer');
+            if (!container) {
+                container = document.createElement('div');
+                container.id = 'toastContainer';
+                container.className = 'toast-container';
+                document.body.appendChild(container);
+            }
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.textContent = message;
+            // Error toasts stay longer and can be clicked to dismiss
+            const duration = type === 'error' ? 10000 : 4500;
+            toast.style.cursor = 'pointer';
+            toast.onclick = () => toast.remove();
+            if (type === 'error') {
+                toast.style.animation = 'toast-in 0.3s ease';  // no auto-fadeout for errors
+            }
+            container.appendChild(toast);
+            setTimeout(() => toast.remove(), duration);
+        }
+
+        init();
+    </script>
+</body>
+</html>
